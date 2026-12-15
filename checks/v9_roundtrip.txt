@@ -1,0 +1,2 @@
+Manuscript v9.2 identities and finite tests matched.
+Five archived output and source comparisons matched.

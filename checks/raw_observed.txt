@@ -1,0 +1,5 @@
+S3 raw relator, blocked counts: [6, 0]
+S4 raw relator, blocked counts: [72, 24]
+A5 expanded band word length before cancellations: 82356
+A5 chosen epimorphism, zero solutions among 60. Relabeling orbit: 120
+Raw word checks passed.

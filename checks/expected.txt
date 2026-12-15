@@ -1,0 +1,7 @@
+S3: 12 braid pairs, 6 blocked by z1*u, 0 by [z1,u][u,v].
+Control: inverting z1*u alone removes all six S3 failures.
+S4: 96 braid pairs, 72 blocked by z1*u, 24 by [z1,u][u,v].
+A5: 360 braid pairs, 21600 assignments of X, 120 blocked.
+Counts by (image order, number of solutions): [((1, 1), 1), ((2, 1), 15), ((3, 1), 20), ((5, 1), 24), ((6, 1), 60), ((12, 1), 120), ((60, 0), 120)]
+Polynomials: 48 exact checks, including nonmonic factors.
+All checks passed.
