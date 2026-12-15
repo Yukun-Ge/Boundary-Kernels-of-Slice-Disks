@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying preprint. Include the commit identifier if you use a specific calculation or proof."
+title: "Distinguishing slice disks with the same boundary kernel — Lean and Python supplement"
+type: software
+version: "9.0.0"
+authors:
+  - given-names: Yukun
+    family-names: Ge
+    affiliation: "Dyson School of Design Engineering, Imperial College London"
+keywords:
+  - geometric topology
+  - slice disks
+  - knot theory
+  - Lean 4
+  - formal verification
+preferred-citation:
+  type: unpublished
+  title: "Distinguishing slice disks with the same boundary kernel"
+  authors:
+    - given-names: Yukun
+      family-names: Ge
+      affiliation: "Dyson School of Design Engineering, Imperial College London"
+  year: 2026
+  version: "9.2"
+  notes: "Preprint v9.2 with partial formal verification in Lean 4."

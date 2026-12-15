@@ -1,0 +1,12 @@
+BK.Geo.Split.product_model {O : Set E} (h : Old O) [PathConnectedSpace ↑O] :
+  ∃ d,
+    ∃ (j : Fusion.Gap (space O) d) (b : Room O d),
+      ∃ A,
+        ∀ (w : Attach.Pre (Pi1 (anchorOld h j))),
+          ∃ a,
+            ∀ {Z : Type} [inst : TopologicalSpace Z] [inst_1 : PathConnectedSpace Z] (k : C(↑O, Z)),
+              GraphModel h j b A k w a
+'BK.Geo.Split.product_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BK.Geo.Split.both_ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BK.Geo.Timing.boundary_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Expanded model statement checked.

@@ -1,0 +1,68 @@
+BK.Geo.Round.expanded {O : Set E} (h : Old O) [PathConnectedSpace ↑O] :
+  ∃ d,
+    ∃ (j : Fusion.Gap (space O) d) (b : Room O d),
+      ∃ A,
+        ∀ (w : Attach.Pre (Pi1 (anchorOld h j))),
+          ∃ m γ l r,
+            Round.Charts O h m ∧
+              OnBand j m.a γ ∧
+                Pieces γ l r ∧
+                  bandClass h j A γ = (identify h j) ((backWord h j) w) ∧
+                    Xend h j m.a r = fresh h j ∧
+                      Mend h j m.a A l = (add h j) (mu h j A (oldTriangle j b)) ∧
+                        ∀ (D : Round.Cap O),
+                          (∀ (x : ↑O), ↑((Round.actual m D) x) = (↑x, 0)) ∧
+                            (IsCompact D.core → IsCompact (Round.removed m.c m.a D)) ∧
+                              (D.Collared →
+                                  ∃ ε,
+                                    0 < ε ∧ ∀ (x : E) (t : ℝ), 7 ≤ t → t ≤ 8 + ε → ((x, t) ∈ Round.body m D ↔ x ∈ O)) ∧
+                                (∀ (x : ↑O),
+                                    (Round.overall h m D) ((freeMap h m.a D.initial) x) = (Round.actual m D) x) ∧
+                                  (PathConnectedSpace ↑D.openPart →
+                                    let f := induced D.initial (anchorOld h j);
+                                    let B := (cap f) w;
+                                    let R := Attach.fresh * B * (inl (f (peripheral h j b A)))⁻¹ * B⁻¹;
+                                    ∃ Φ,
+                                      ∀ (t : Pi1 (anchorOld h j)),
+                                        Φ ((old R) (f t)) = (induced (Round.actual m D) (anchorOld h j)) t)
+def BK.Geo.Round.removed : Round.Size → {O : Set E} → Cuff.Box (space O) → Round.Cap O → Set Round.W :=
+fun c {O} a D =>
+  {p |
+    0 ≤ p.2 ∧
+      if p.2 ≤ 7 then Round.event c a p.1 (min p.2 (7 - p.2)) else if p.2 ≤ 8 then p.1 ∉ O else (p.1, p.2 - 8) ∈ D.core}
+def BK.Geo.Round.event : Round.Size → {O : Set E} → Cuff.Box (space O) → E → ℝ → Prop :=
+fun c {O} a x t =>
+  if t ≤ 1 then Round.bornSet c O x t
+  else if t ≤ 2 then Round.bornSet c O x 1 else if t ≤ 3 then Round.saddleSet c a x (t - 2) else Round.saddleSet c a x 1
+def BK.Geo.Round.actual : {O : Set E} → (m : Round.Design O) → (D : Round.Cap O) → C(↑O, ↑(Round.body m D)) :=
+fun {O} m D => { toFun := fun x => ⟨(↑x, 0), ⋯⟩, continuous_toFun := ⋯ }
+def BK.Geo.Round.Charts : (O : Set E) → Old O → Round.Design O → Prop :=
+fun O h m =>
+  Round.Morse m.c true ∧
+    Round.Morse m.c false ∧
+      (∀ p ∈ Cuff.tile,
+          ∀ᶠ (r : E) in nhds p,
+            ∀ (t : ↑unitInterval),
+              (m.a.q r, t) ∈ Round.saddleOpen m.c m.w m.a ↔ ¬(r.1.2 = 0 ∧ Round.eqn m.c false r.1.1 r.2 ↑t = 0)) ∧
+        (Round.SmoothInput O →
+          ∀ (x : E),
+            (Round.ProductAt (Round.capOpen m.c m.w h) x ∨
+                Round.ModelAt (Round.capOpen m.c m.w h) x m.c true (⇑Round.home) (Round.home.symm x)) ∧
+              (Round.ProductAt (Round.saddleOpen m.c m.w m.a) x ∨
+                Round.StaticAt (Round.saddleOpen m.c m.w m.a) x m.c ∨
+                  ∃ p ∈ Cuff.tile, Round.ModelAt (Round.saddleOpen m.c m.w m.a) x m.c false m.a.q p))
+def BK.Geo.Round.Morse : Round.Size → Bool → Prop :=
+fun c i =>
+  ContDiff ℝ (↑⊤) (Round.F c i) ∧
+    (∀ (p : D × ℝ), Round.F c i p = 0 → Round.DF c i p ≠ 0) ∧
+      (∀ (p : D × ℝ), Round.F c i p = 0 ∧ Round.Stationary c i p ↔ p = Round.o) ∧
+        (∀ᶠ (p : D × ℝ) in nhds Round.o, Round.F c i p = 0 ↔ p.2 = Round.graph i p.1) ∧
+          ContDiffAt ℝ (↑⊤) (Round.graph i) 0 ∧
+            fderiv ℝ (Round.graph i) 0 = 0 ∧
+              Function.Injective ⇑(fderiv ℝ (fderiv ℝ (Round.graph i)) 0) ∧
+                ∀ (v : D), ((fderiv ℝ (fderiv ℝ (Round.graph i)) 0) v) v = (s i * v.1 ^ 2 + v.2 ^ 2) / 2
+'BK.Geo.Split.boundary_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BK.Geo.Round.morse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BK.Geo.Round.exact_complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BK.Geo.Round.expanded' depends on axioms: [propext, Classical.choice, Quot.sound]
+Free boundary, both regular levels, compactness and the quotient checked.

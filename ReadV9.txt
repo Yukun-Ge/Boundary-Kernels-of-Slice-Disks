@@ -1,0 +1,204 @@
+def BK.Square.linear : Word Bool :=
+(Word.var 0).mul (Word.coeff false)
+def BK.V9.shortWord : {B : Type} → [inst : Group B] → B → B → Attach.Pre B :=
+fun {B} [Group B] m n => tr (Monoid.Coprod.inl m) Attach.fresh 0 * Monoid.Coprod.inl (n * m⁻¹)
+structure BK.V9.PairMarking {B G H : Type} [Group B] [Group G] [Group H] (i : B →* G) (j : B →* H) : Type
+number of parameters: 8
+fields:
+  BK.V9.PairMarking.src : Square.Boundary ≃* B
+  BK.V9.PairMarking.left : Square.T ≃* G
+  BK.V9.PairMarking.right : Square.Disk Square.linear ≃* H
+  BK.V9.PairMarking.fold_eq : ∀ (x : Square.Boundary), self.left (Square.old x) = i (self.src x)
+  BK.V9.PairMarking.band_eq : ∀ (x : Square.Boundary), self.right ((Square.boundary Square.linear) x) = j (self.src x)
+constructor:
+  BK.V9.PairMarking.mk {B G H : Type} [Group B] [Group G] [Group H] {i : B →* G} {j : B →* H}
+    (src : Square.Boundary ≃* B) (left : Square.T ≃* G) (right : Square.Disk Square.linear ≃* H)
+    (fold_eq : ∀ (x : Square.Boundary), left (Square.old x) = i (src x))
+    (band_eq : ∀ (x : Square.Boundary), right ((Square.boundary Square.linear) x) = j (src x)) : PairMarking i j
+BK.V9.square_pair :
+  Square.old.ker = (Square.boundary Square.linear).ker ∧
+    (∃ b, Square.old b = 1 ∧ b ≠ 1) ∧
+      defect Square.old Square.S3 = 0 ∧
+        defect (Square.boundary Square.linear) Square.S3 = 6 ∧
+          LeastOrder (Square.boundary Square.linear) 6 ∧
+            ∀ (m : Square.T) (n : Square.Disk Square.linear), ¬StableIso Square.old (Square.boundary Square.linear) m n
+BK.V9.propositionA {B G H : Type} [Group B] [Group G] [Group H] {i : B →* G} {j : B →* H} (p : PairMarking i j) :
+  i.ker = j.ker ∧
+    (∃ b, i b = 1 ∧ b ≠ 1) ∧
+      defect i Square.S3 = 0 ∧ defect j Square.S3 = 6 ∧ LeastOrder j 6 ∧ ∀ (m : G) (n : H), ¬StableIso i j m n
+structure BK.Geo.Skin.Ball.Seed (O : Set Geo.Arc.E) : Type
+number of parameters: 1
+fields:
+  BK.Geo.Skin.Ball.Seed.c : Geo.Round.Cap O
+  BK.Geo.Skin.Ball.Seed.d : C(Geo.Skin.Disc, Geo.Skin.W)
+  BK.Geo.Skin.Ball.Seed.good : Geo.Skin.Ready self.c self.d
+  BK.Geo.Skin.Ball.Seed.conn : PathConnectedSpace ↑self.c.openPart
+constructor:
+  BK.Geo.Skin.Ball.Seed.mk {O : Set Geo.Arc.E} (c : Geo.Round.Cap O) (d : C(Geo.Skin.Disc, Geo.Skin.W))
+    (good : Geo.Skin.Ready c d) (conn : PathConnectedSpace ↑c.openPart) : Geo.Skin.Ball.Seed O
+def BK.Geo.Skin.Ready : {O : Set Geo.Arc.E} → Geo.Round.Cap O → C(Geo.Skin.Disc, Geo.Skin.W) → Prop :=
+fun {O} c d => Geo.Skin.ProperDisk c.core d ∧ Geo.Round.SmoothInput O ∧ c.Collared ∧ Geo.Skin.Inside c.core
+def BK.Geo.Skin.Ball.RegularDisk : Set Geo.Arc.E → Set Geo.Skin.W → C(Geo.Skin.Disc, Geo.Skin.W) → Prop :=
+fun O B f =>
+  Geo.Skin.Ball.Proper B f ∧
+    (∀ (p : Geo.Skin.W), Geo.Skin.Ball.Q p = 1 → (p ∈ B ↔ p ∈ Geo.Skin.Ball.link O)) ∧
+      (∀ p ∈ B, Geo.Skin.Ball.Q p < 1 → Geo.Skin.RegularAt B p) ∧
+        ∀ p ∈ B, Geo.Skin.Ball.Q p = 1 → Geo.Skin.Ball.NeatAt B p
+def BK.Geo.Skin.Ball.Seed.Construction : {O : Set Geo.Arc.E} →
+  Geo.Skin.Ball.Seed O → Geo.Skin.Ball.Seed O → Geo.Round.Design O → Prop :=
+fun {O} X Z m =>
+  Geo.Skin.Surface m X.c X.d ∧
+    Z.c.core = Geo.Round.removed m.c m.a X.c ∧
+      Geo.Skin.Ball.RegularDisk O Z.locus Z.disk ∧
+        (∀ (z : Geo.Skin.Rim), Z.disk (Geo.Skin.bd z) = X.disk (Geo.Skin.bd z)) ∧
+          PathConnectedSpace ↑(Geo.Skin.Ball.exterior Z.c.core)
+def BK.Geo.Skin.Ball.Seed.carries : {O : Set Geo.Arc.E} → Geo.Skin.Ball.Seed O → Geo.Skin.Ball.Seed O → Prop :=
+fun {O} X Z => ∃ f, Geo.Pair.Carries Geo.Skin.Ball.S3 X.setBall Z.setBall f
+def BK.Geo.Grid.Result : {B Y Z : Type} →
+  [inst : TopologicalSpace B] →
+    [inst_1 : TopologicalSpace Y] → [inst_2 : TopologicalSpace Z] → C(B, Y) → C(B, Z) → B → Prop :=
+fun {B Y Z} [TopologicalSpace B] [TopologicalSpace Y] [TopologicalSpace Z] i k x =>
+  Geo.Grid.HasKernel (Geo.induced i x) ∧
+    Geo.Grid.HasKernel (Geo.induced k x) ∧
+      Geo.Short.Verdict i k x ∧
+        ∀ (J K W : Type) [inst_3 : TopologicalSpace J] [inst_4 : TopologicalSpace K] [inst_5 : TopologicalSpace W]
+          (l : C(B, J)) (r : C(B, K)),
+          Geo.Grid.Replace i l →
+            Geo.Grid.Replace k r →
+              ∀ (S D₀ D₁ : Set W),
+                Geo.Pair.Models S D₀ l →
+                  Geo.Pair.Models S D₁ r →
+                    (Geo.induced r x).ker = (Geo.induced l x).ker ∧ ¬∃ f, Geo.Pair.Carries S D₁ D₀ f
+structure BK.Geo.Grid.Replace {X Z B : Type} [TopologicalSpace X] [TopologicalSpace Z] [TopologicalSpace B]
+  (i : C(B, X)) (k : C(B, Z)) : Type 1
+number of parameters: 8
+fields:
+  BK.Geo.Grid.Replace.exterior : Type
+  BK.Geo.Grid.Replace.topology : TopologicalSpace self.exterior
+  BK.Geo.Grid.Replace.boundary : C(B, self.exterior)
+  BK.Geo.Grid.Replace.before : Geo.Grid.Insertion self.exterior X
+  BK.Geo.Grid.Replace.after : Geo.Grid.Insertion self.exterior Z
+  BK.Geo.Grid.Replace.first : self.before.arrow.comp self.boundary = i
+  BK.Geo.Grid.Replace.second : self.after.arrow.comp self.boundary = k
+constructor:
+  BK.Geo.Grid.Replace.mk {X Z B : Type} [TopologicalSpace X] [TopologicalSpace Z] [TopologicalSpace B] {i : C(B, X)}
+    {k : C(B, Z)} (exterior : Type) (topology : TopologicalSpace exterior) (boundary : C(B, exterior))
+    (before : Geo.Grid.Insertion exterior X) (after : Geo.Grid.Insertion exterior Z)
+    (first : before.arrow.comp boundary = i) (second : after.arrow.comp boundary = k) : Geo.Grid.Replace i k
+structure BK.Geo.Grid.Insertion (Y X : Type) [TopologicalSpace Y] [TopologicalSpace X] : Type
+number of parameters: 4
+fields:
+  BK.Geo.Grid.Insertion.step : Geo.Grid.Step Y X
+  BK.Geo.Grid.Insertion.conn : PathConnectedSpace ↑self.step.V
+  BK.Geo.Grid.Insertion.belt : Geo.Grid.Belt ↑(self.step.U ∩ self.step.V)
+  BK.Geo.Grid.Insertion.wind : Geo.Pi1 ((Geo.Grid.rhs self.step.U self.step.V) ↑self.belt.arcs.start) →*
+      Multiplicative ℤ
+  BK.Geo.Grid.Insertion.unit : self.wind ((Geo.Grid.rightSeam ↑self.belt.arcs.start) self.belt.arcs.generator) =
+      Multiplicative.ofAdd 1
+constructor:
+  BK.Geo.Grid.Insertion.mk {Y X : Type} [TopologicalSpace Y] [TopologicalSpace X] (step : Geo.Grid.Step Y X)
+    (conn : PathConnectedSpace ↑step.V) (belt : Geo.Grid.Belt ↑(step.U ∩ step.V))
+    (wind : Geo.Pi1 ((Geo.Grid.rhs step.U step.V) ↑belt.arcs.start) →* Multiplicative ℤ)
+    (unit : wind ((Geo.Grid.rightSeam ↑belt.arcs.start) belt.arcs.generator) = Multiplicative.ofAdd 1) :
+    Geo.Grid.Insertion Y X
+def BK.Geo.Pair.Models : {B Y W : Type} →
+  [inst : TopologicalSpace B] →
+    [inst_1 : TopologicalSpace Y] → [inst_2 : TopologicalSpace W] → Set W → Set W → C(B, Y) → Prop :=
+fun {B Y W} [TopologicalSpace B] [TopologicalSpace Y] [TopologicalSpace W] S D i =>
+  ∃ e, Geo.Over i ((Geo.Pair.boundary S D).comp ↑e)
+def BK.Geo.Pair.Carries : {W : Type} → [inst : TopologicalSpace W] → Set W → Set W → Set W → W ≃ₜ W → Prop :=
+fun {W} [TopologicalSpace W] S D D' f => (∀ (t : W), t ∈ S ↔ f t ∈ S) ∧ ∀ (t : W), t ∈ D ↔ f t ∈ D'
+def BK.StableIso : {B B' G H : Type} →
+  [inst : Group B] →
+    [inst_1 : Group B'] → [inst_2 : Group G] → [inst_3 : Group H] → (B →* G) → (B' →* H) → G → H → Prop :=
+fun {B B' G H} [Group B] [Group B'] [Group G] [Group H] i k m n =>
+  ∃ S T x x_1 s t a b, ∀ (u : B), b ((s.stabilize m i) u) = (t.stabilize n k) (a u)
+BK.V9.propositionA_disk {O : Set Geo.Arc.E} (h : Geo.Split.Old O) [PathConnectedSpace ↑O] :
+  ∃ r,
+    ∃ (j : Geo.Fusion.Gap (Geo.Split.space O) r) (b : Geo.Split.Ends.Room O r),
+      ∃ A,
+        let x := Geo.Split.anchorOld h j;
+        let m := Geo.Split.peripheral h j b A;
+        ∀ (X : Geo.Skin.Ball.Seed O) (a : Square.Boundary ≃* Geo.Pi1 x) (e : Square.T ≃* Geo.Pi1 (X.c.initial x)),
+          (∀ (u : Square.Boundary), e (Square.old u) = (X.raw x) (a u)) →
+            e Square.μ = (X.raw x) m →
+              ∃ n d Z,
+                e Square.ν = (X.raw x) n ∧
+                  Geo.Round.Realizes h d X.c j b A (shortWord m n) ∧
+                    Geo.Skin.Ball.RegularDisk O X.locus X.disk ∧
+                      X.Construction Z d ∧
+                        Nonempty (PairMarking (X.arrow x) (Z.arrow x)) ∧
+                          (X.arrow x).ker = (Z.arrow x).ker ∧
+                            defect (X.arrow x) Square.S3 = 0 ∧
+                              defect (Z.arrow x) Square.S3 = 6 ∧
+                                LeastOrder (Z.arrow x) 6 ∧
+                                  (∀ (u : Geo.Pi1 (X.edgeMap ((Geo.Skin.Ball.foot O) x)))
+                                      (v : Geo.Pi1 (Z.edgeMap ((Geo.Skin.Ball.foot O) x))),
+                                      ¬StableIso (X.arrow x) (Z.arrow x) u v) ∧
+                                    ¬X.carries Z ∧ Geo.Grid.Result X.edgeMap Z.edgeMap ((Geo.Skin.Ball.foot O) x)
+'BK.V9.propositionA_disk' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure BK.Prescribe.Meridian {G : Type} [Group G] (m : G) : Type
+number of parameters: 3
+fields:
+  BK.Prescribe.Meridian.wind : G →* Multiplicative ℤ
+  BK.Prescribe.Meridian.unit : self.wind m = Multiplicative.ofAdd 1
+  BK.Prescribe.Meridian.generates : Subgroup.normalClosure {m} = ⊤
+constructor:
+  BK.Prescribe.Meridian.mk {G : Type} [Group G] {m : G} (wind : G →* Multiplicative ℤ)
+    (unit : wind m = Multiplicative.ofAdd 1) (generates : Subgroup.normalClosure {m} = ⊤) : Meridian m
+def BK.Aff.Represents : {G : Type} →
+  [inst : Group G] →
+    {R A : Type} →
+      [inst_1 : CommRing R] → [inst_2 : AddCommGroup A] → [inst_3 : Module R A] → G → Rˣ → (G →* Aff R A) → Prop :=
+fun {G} [Group G] {R A} [CommRing R] [AddCommGroup A] [Module R A] m t ρ =>
+  ρ m = scale t ∧
+    ∀ (D : Type) [inst_4 : AddCommGroup D] [inst_5 : Module R D] (q : G →* Aff R D),
+      q m = scale t → ∃! f, (linear f).comp ρ = q
+def BK.defect : {B G : Type} → [inst : Group B] → [inst_1 : Group G] → (B →* G) → (F : Type) → [inst : Group F] → ℕ :=
+fun {B G} [Group B] [Group G] i F [Group F] => Nat.card (Failures i F)
+def BK.Failures : {B G : Type} →
+  [inst : Group B] → [inst_1 : Group G] → (B →* G) → (F : Type) → [inst : Group F] → Type :=
+fun {B G} [Group B] [Group G] i F [Group F] => { ρ // i.ker ≤ ρ.ker ∧ ¬Extends i ρ }
+def BK.LeastOrder : {B G : Type} → [inst : Group B] → [inst_1 : Group G] → (B →* G) → ℕ → Prop :=
+fun {B G} [Group B] [Group G] i n =>
+  (∃ T x, ∃ (_ : Finite T), Nat.card T = n ∧ Blocked i T) ∧
+    ∀ (T : Type) [inst_2 : Group T] [inst_3 : Finite T], Nat.card T < n → ¬Blocked i T
+structure BK.Height.Levels {R A B : Type} [CommRing R] [AddCommGroup A] [Module R A] [AddCommGroup B] [Module R B]
+  (i : B →ₗ[R] A) (h l : ℕ) : Prop
+number of parameters: 11
+fields:
+  BK.Height.Levels.ambient : Value i h
+  BK.Height.Levels.inside : ∀ (n : ℕ), 0 < n → (Inside i n ↔ n ≤ l)
+constructor:
+  BK.Height.Levels.mk {R A B : Type} [CommRing R] [AddCommGroup A] [Module R A] [AddCommGroup B] [Module R B]
+    {i : B →ₗ[R] A} {h l : ℕ} (ambient : Value i h) (inside : ∀ (n : ℕ), 0 < n → (Inside i n ↔ n ≤ l)) : Levels i h l
+def BK.V9.Vanishes : {B G : Type} → [inst : Group B] → [inst_1 : Group G] → (B →* G) → Prop :=
+fun {B G} [Group B] [Group G] i =>
+  ∀ (F : Type) [inst_2 : Group F] [inst_3 : Finite F], derivedSeries F 2 = ⊥ → defect i F = 0
+def BK.V9.Detected : {B G : Type} → [inst : Group B] → [inst_1 : Group G] → (B →* G) → Prop :=
+fun {B G} [Group B] [Group G] i => ∃ F x, ∃ (_ : Finite F), derivedSeries F 2 = ⊥ ∧ 0 < defect i F
+def BK.V9.Principal : {R U : Type} →
+  [inst : CommRing R] → [inst_1 : AddCommGroup U] → [inst_2 : Module R U] → Submodule R U → Prop :=
+fun {R U} [CommRing R] [AddCommGroup U] [Module R U] P => ∀ (f : R), ∀ x ∈ P, ∀ (a : U), x = f • a → ∃ y ∈ P, x = f • y
+BK.V9.integral_purity {B G : Type} [Group B] [Group G] {b : B} {m : G} {R U : Type} [CommRing R] [AddCommGroup U]
+  [Module R U] {i : B →* G} {s : Rˣ} {α : G →* Aff R U} [Group.FG B] [Algebra.FiniteType ℤ R] (M : Meridian m)
+  (hb : i b = m) (hα : Represents m s α) (z : Vanishes i) : Principal (spanV (α.comp i))
+BK.V9.rational_purity {B G V A : Type} [Group B] [Group G] [AddCommGroup V] [Module L V] [AddCommGroup A] [Module L A]
+  {b : B} {m : G} {i : B →* G} {β : B →* Aff L V} {ρ : G →* Aff L A} {I : V →ₗ[L] A} [Group.FG B] (K : Meridian b)
+  (M : Meridian m) (hb : i b = m) (hβ : Represents b t β) (hρ : Represents m t ρ) (hi : ρ.comp i = (linear I).comp β)
+  (z : Vanishes i) : Principal (LinearMap.range I)
+BK.V9.metabelian_splitting {B G V A : Type} [Group B] [Group G] [Group.FG B] [AddCommGroup V] [Module L V]
+  [AddCommGroup A] [Module L A] [Module.Finite L A] {b : B} {m : G} {i : B →* G} {β : B →* Aff L V} {ρ : G →* Aff L A}
+  {I : V →ₗ[L] A} (K : Meridian b) (M : Meridian m) (hb : i b = m) (hβ : Represents b t β) (hρ : Represents m t ρ)
+  (hi : ρ.comp i = (linear I).comp β) (ht : Module.IsTorsion L A) (z : Vanishes i) : ∃ W, IsCompl (LinearMap.range I) W
+BK.V9.metabelian_detection {B G V A : Type} [Group B] [Group G] [AddCommGroup V] [Module L V] [AddCommGroup A]
+  [Module L A] {b : B} {m : G} {i : B →* G} {β : B →* Aff L V} {ρ : G →* Aff L A} {I : V →ₗ[L] A} [Group.FG B]
+  (K : Meridian b) (M : Meridian m) (hb : i b = m) (hβ : Represents b t β) (hρ : Represents m t ρ)
+  (hi : ρ.comp i = (linear I).comp β) {h l : ℕ} (H : Levels I h l) (pos : 0 < h - l) : Detected i
+BK.V9.finite_order {B G : Type} [Group B] [Group G] {i : B →* G} (d : Detected i) : ∃ n, LeastOrder i n
+BK.V9.height_to_finite {B G V A : Type} [Group B] [Group G] [AddCommGroup V] [Module L V] [AddCommGroup A] [Module L A]
+  {b : B} {m : G} {i : B →* G} {β : B →* Aff L V} {ρ : G →* Aff L A} {I : V →ₗ[L] A} [Group.FG B] (K : Meridian b)
+  (M : Meridian m) (hb : i b = m) (hβ : Represents b t β) (hρ : Represents m t ρ) (hi : ρ.comp i = (linear I).comp β)
+  {h l : ℕ} (H : Levels I h l) (pos : 0 < h - l) : Detected i ∧ ∃ n, LeastOrder i n
+'BK.V9.metabelian_splitting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BK.V9.height_to_finite' depends on axioms: [propext, Classical.choice, Quot.sound]

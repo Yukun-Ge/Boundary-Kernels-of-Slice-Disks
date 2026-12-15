@@ -1,0 +1,7 @@
+CheckSquare.first_word_detected :
+  Levels (up p 1 y) 1 0 ∧
+    ∃ F x, ∃ (_ : Finite F), derivedSeries F 2 = ⊥ ∧ 0 < defect (boundary linear) F ∧ 6 ≤ Nat.card F
+'CheckSquare.first_word_detected' depends on axioms: [propext, Classical.choice, Quot.sound]
+CheckSquare.sharp :
+  Levels (up p 1 y) 1 0 ∧ derivedSeries S3 2 = ⊥ ∧ defect (boundary linear) S3 = 6 ∧ LeastOrder (boundary linear) 6
+'CheckSquare.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,6 @@
+Seifert determinants agree for n = -2, 0.
+S3: blocked by z1*u = 6, by its inverse = 0.
+S3: 12 trefoil maps, 72 cases. Dix and endpoint identities hold.
+S4: 96 trefoil maps, 2304 cases. Dix and endpoint identities hold.
+A5: 360 trefoil maps, 21600 cases. Dix and endpoint identities hold.
+23976 assignments of the first word. All checks passed.

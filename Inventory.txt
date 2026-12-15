@@ -1,0 +1,4 @@
+Repeated name BK.Geo.Round.handle.eq_1 in BoundaryKernels.BandMove and BoundaryKernels.RegularLevels.
+Equal parameters: true. Equal types: true. Equal bodies: true.
+The complete repeated declaration records compare equal.
+252 modules, 6612 safe entries, 6611 distinct safe names.

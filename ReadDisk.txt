@@ -1,0 +1,199 @@
+structure BK.Geo.Skin.Ball.Seed (O : Set E) : Type
+number of parameters: 1
+fields:
+  BK.Geo.Skin.Ball.Seed.c : Cap O
+  BK.Geo.Skin.Ball.Seed.d : C(Disc, W)
+  BK.Geo.Skin.Ball.Seed.good : Ready self.c self.d
+  BK.Geo.Skin.Ball.Seed.conn : PathConnectedSpace ↑self.c.openPart
+constructor:
+  BK.Geo.Skin.Ball.Seed.mk {O : Set E} (c : Cap O) (d : C(Disc, W)) (good : Ready c d)
+    (conn : PathConnectedSpace ↑c.openPart) : Seed O
+def BK.Geo.Skin.Ready : {O : Set E} → Cap O → C(Disc, W) → Prop :=
+fun {O} c d => ProperDisk c.core d ∧ SmoothInput O ∧ c.Collared ∧ Inside c.core
+def BK.Geo.Skin.ProperDisk : Set W → C(Disc, W) → Prop :=
+fun B d => Topology.IsEmbedding ⇑d ∧ range ⇑d = B ∧ ∀ (p : Disc), 0 ≤ (d p).2 ∧ ((d p).2 = 0 ↔ ‖↑p‖ = 1)
+def BK.Geo.Skin.RegularAt : Set W → W → Prop :=
+fun S p =>
+  ∃ f,
+    (∀ᶠ (x : W) in nhds p, ContDiffAt ℝ (↑⊤) f x) ∧
+      Function.Surjective ⇑(fderiv ℝ f p) ∧ ∀ᶠ (x : W) in nhds p, x ∈ S ↔ f x = 0
+def BK.Geo.Skin.Ball.NeatAt : Set W → W → Prop :=
+fun S y =>
+  ∃ x f g,
+    f x = y ∧
+      g y = x ∧
+        (∀ᶠ (p : W) in nhds x,
+            ContDiffAt ℝ (↑⊤) f p ∧
+              g (f p) = p ∧
+                (Q (f p) ≤ 1 ↔ 0 ≤ p.2) ∧ (Q (f p) = 1 ↔ p.2 = 0) ∧ (f p ∈ S ↔ 0 ≤ p.2 ∧ p.1.1.2 = 0 ∧ p.1.1.1 = 0)) ∧
+          ∀ᶠ (p : W) in nhds y, ContDiffAt ℝ (↑⊤) g p ∧ f (g p) = p
+def BK.Geo.Skin.Ball.RegularDisk : Set E → Set W → C(Disc, W) → Prop :=
+fun O B f =>
+  Proper B f ∧
+    (∀ (p : W), Q p = 1 → (p ∈ B ↔ p ∈ link O)) ∧ (∀ p ∈ B, Q p < 1 → RegularAt B p) ∧ ∀ p ∈ B, Q p = 1 → NeatAt B p
+def BK.Geo.Skin.Ball.sphere : Set E → Set W :=
+fun O => {p | Q p = 1 ∧ p ∉ link O}
+def BK.Geo.Skin.Ball.exterior : Set W → Set W :=
+fun A => {p | Q p ≤ 1 ∧ p ∉ turn '' A}
+def BK.Geo.Skin.Ball.inclusion : {O : Set E} →
+  {A : Set W} → {d : C(Disc, W)} → Trace O A → ProperDisk A d → C(↑(sphere O), ↑(exterior A)) :=
+fun {O} {A} {d} h δ => { toFun := fun y => ⟨↑y, ⋯⟩, continuous_toFun := ⋯ }
+def BK.Geo.Skin.Ball.Seed.Construction : {O : Set E} → Seed O → Seed O → Design O → Prop :=
+fun {O} X Z m =>
+  Surface m X.c X.d ∧
+    Z.c.core = removed m.c m.a X.c ∧
+      RegularDisk O Z.locus Z.disk ∧
+        (∀ (z : Rim), Z.disk (bd z) = X.disk (bd z)) ∧ PathConnectedSpace ↑(exterior Z.c.core)
+def BK.Geo.Skin.Ball.Seed.carries : {O : Set E} → Seed O → Seed O → Prop :=
+fun {O} X Z => ∃ f, Pair.Carries S3 X.setBall Z.setBall f
+BK.Geo.Skin.Ball.realization {O : Set E} (h : Old O) [PathConnectedSpace ↑O] :
+  ∃ r,
+    ∃ (j : Fusion.Gap (space O) r) (b : Room O r),
+      ∃ A,
+        ∀ (w : Attach.Pre (Pi1 (anchorOld h j))),
+          ∃ m,
+            ∀ (X : Seed O),
+              ∃ Z,
+                Realizes h m X.c j b A w ∧
+                  X.Construction Z m ∧
+                    RegularDisk O X.locus X.disk ∧
+                      PathConnectedSpace ↑(sphere O) ∧
+                        let x := anchorOld h j;
+                        let f := X.raw x;
+                        let B := (cap f) w;
+                        let R := Attach.fresh * B * (inl (f (peripheral h j b A)))⁻¹ * B⁻¹;
+                        ∃ α Φ,
+                          (∀ (t : Pi1 x), α t = (induced (foot O) x) t) ∧
+                            (∀ (t : Pi1 x), (X.bulk x) (f t) = (X.arrow x) (α t)) ∧
+                              ∀ (y : Pi1 ((foot O) x)), Φ ((old R) ((X.bulk x).symm ((X.arrow x) y))) = (Z.arrow x) y
+BK.Geo.Skin.Ball.tower {O : Set E} (h : Old O) {d : ℝ} (j : Fusion.Gap (space O) d) (b : Room O d)
+  (A : Path (Split.o h j) (Split.far j)) [PathConnectedSpace ↑O] (cap0 : Seed O) {V T : Type} [AddCommGroup V]
+  [Module Rational.L V] [AddCommGroup T] [Module Rational.L T] {β : Pi1 (anchorOld h j) →* Aff Rational.L V}
+  {ρ : Pi1 (cap0.c.initial (anchorOld h j)) →* Aff Rational.L T} {J : V →ₗ[Rational.L] T} [Module.Finite Rational.L T]
+  (K : Prescribe.Meridian (peripheral h j b A))
+  (M : Prescribe.Meridian ((boundaryGroup h j cap0.c.initial) (peripheral h j b A)))
+  (hb : Aff.Represents (peripheral h j b A) Rational.t β)
+  (hr : Aff.Represents ((boundaryGroup h j cap0.c.initial) (peripheral h j b A)) Rational.t ρ)
+  (hi : ρ.comp (boundaryGroup h j cap0.c.initial) = (Aff.linear J).comp β) (ht : Module.IsTorsion Rational.L T)
+  (hne : J ≠ 0) (D : Polynomial ℤ) (h1 : IsUnit (Polynomial.eval 1 D))
+  (hD : ∀ (v : V), (Aff.specialize Rational.t) D • J v = 0) :
+  ∃ c p N l F a Z,
+    c ∈ commutator (Pi1 (anchorOld h j)) ∧
+      Polynomial.eval 1 p = 1 ∧
+        Irreducible ((Aff.specialize Rational.t) p) ∧
+          Height.Levels J N l ∧
+            l ≤ N ∧
+              (∀ (k : ℕ),
+                  N < k →
+                    RoundedOrder h j b A cap0.c c (F k) (a k) ∧
+                      cap0.Construction (Z k) (a k) ∧
+                        Aff.Stage (boundaryGroup h j cap0.c.initial)
+                            ((boundaryGroup h j cap0.c.initial) (peripheral h j b A))
+                            ((boundaryGroup h j cap0.c.initial) c) Rational.t β ρ J p l k (F k) ∧
+                          ((Z k).arrow (anchorOld h j)).ker = (cap0.arrow (anchorOld h j)).ker ∧
+                            Rational.Excludes ((Z k).arrow (anchorOld h j))
+                              (((Z k).arrow (anchorOld h j))
+                                ((induced (foot O) (anchorOld h j)) (peripheral h j b A)))) ∧
+                (∀ (n k : ℕ),
+                    N < n →
+                      N < k →
+                        n ≠ k →
+                          ¬StableIso ((Z n).arrow (anchorOld h j)) ((Z k).arrow (anchorOld h j))
+                              (((Z n).arrow (anchorOld h j)) ((induced (foot O) (anchorOld h j)) (peripheral h j b A)))
+                              (((Z k).arrow (anchorOld h j))
+                                ((induced (foot O) (anchorOld h j)) (peripheral h j b A)))) ∧
+                  ∀ (n k : ℕ), N < n → N < k → n ≠ k → ¬(Z n).carries (Z k)
+BK.Geo.Skin.Ball.family {O : Set E} (h : Old O) {d : ℝ} (j : Fusion.Gap (space O) d) (b : Room O d)
+  (A : Path (Split.o h j) (Split.far j)) [PathConnectedSpace ↑O] (X : Seed O)
+  [Group.FG (Pi1 (X.c.initial (anchorOld h j)))] (hi : Function.Surjective ⇑(boundaryGroup h j X.c.initial))
+  (M : Prescribe.Meridian ((boundaryGroup h j X.c.initial) (peripheral h j b A))) (k : ℕ) (hk : 2 ≤ k)
+  (unb : Filling.Unbounded (Pi1 (X.c.initial (anchorOld h j)))) (bound : ℕ) :
+  ∃ r w m Z,
+    StrictMono r ∧
+      (∀ (n : ℕ), bound < r n) ∧
+        (∀ (n : ℕ),
+            RoundedChoice h j b A X.c (w n) (m n) ∧
+              Prescribe.Member (boundaryGroup h j X.c.initial) ((boundaryGroup h j X.c.initial) (peripheral h j b A)) k
+                  (r n) (w n) ∧
+                X.Construction (Z n) (m n) ∧
+                  ((Z n).arrow (anchorOld h j)).ker = (X.arrow (anchorOld h j)).ker ∧
+                    LeastOrder ((Z n).arrow (anchorOld h j)) (r n)) ∧
+          (∀ (n l : ℕ), n ≠ l → ¬(Z n).carries (Z l)) ∧
+            (∀ (n l : ℕ),
+                n ≠ l →
+                  ∀ (x : Pi1 ((Z n).edgeMap ((foot O) (anchorOld h j))))
+                    (y : Pi1 ((Z l).edgeMap ((foot O) (anchorOld h j)))),
+                    ¬StableIso ((Z n).arrow (anchorOld h j)) ((Z l).arrow (anchorOld h j)) x y) ∧
+              ∀ (n : ℕ) (U V : Type) [inst : Group U] [inst_1 : Group V] (f : U →* V),
+                Function.Surjective ⇑f →
+                  ∀ (x : Pi1 ((Z n).edgeMap ((foot O) (anchorOld h j)))) (y : V),
+                    ¬StableIso ((Z n).arrow (anchorOld h j)) f x y
+def BK.Geo.Skin.Ball.Preserves : {O : Set E} → Seed O → Seed O → ↑O → ℕ → ℕ → Prop :=
+fun {O} X Z x k r =>
+  ∃ j,
+    Function.Injective ⇑j ∧
+      j.comp (X.arrow x) = Z.arrow x ∧
+        Function.Bijective ⇑(Derived.induce k j) ∧
+          (Prescribe.Stationary (Pi1 (X.c.initial x)) → ∀ (n : ℕ), 1 ≤ n → Function.Bijective ⇑(Derived.induce n j)) ∧
+            Function.Bijective ⇑(Amap j) ∧
+              (∀ (a : Alexander (Pi1 ((foot O) x))), (Amap j) ((Amap (X.arrow x)) a) = (Amap (Z.arrow x)) a) ∧
+                (∀ (u : Pi1 (X.edgeMap ((foot O) x))) (a : Alexander (Pi1 (X.edgeMap ((foot O) x)))),
+                    (Amap j) (deck u a) = deck (j u) ((Amap j) a)) ∧
+                  ∀ (F : Type) [inst : Group F] [inst_1 : Finite F],
+                    Nat.card F < r → Function.Bijective fun f => f.comp j
+BK.Geo.Skin.Ball.disk_family {O : Set E} (h : Old O) {d : ℝ} (j : Fusion.Gap (space O) d) (b : Room O d)
+  (A : Path (Split.o h j) (Split.far j)) [PathConnectedSpace ↑O] (X : Seed O)
+  [Group.FG (Pi1 (X.c.initial (anchorOld h j)))] (hi : Function.Surjective ⇑(boundaryGroup h j X.c.initial))
+  (M : Prescribe.Meridian ((boundaryGroup h j X.c.initial) (peripheral h j b A))) (k : ℕ) (hk : 2 ≤ k)
+  (unb : Filling.Unbounded (Pi1 (X.c.initial (anchorOld h j)))) (bound : ℕ) :
+  ∃ r m Z,
+    StrictMono r ∧
+      (∀ (n : ℕ), bound < r n) ∧
+        (∀ (n : ℕ),
+            X.Construction (Z n) (m n) ∧
+              ((Z n).arrow (anchorOld h j)).ker = (X.arrow (anchorOld h j)).ker ∧
+                Preserves X (Z n) (anchorOld h j) k (r n) ∧ LeastOrder ((Z n).arrow (anchorOld h j)) (r n)) ∧
+          (∀ (n l : ℕ), n ≠ l → ¬(Z n).carries (Z l)) ∧
+            (∀ (n l : ℕ),
+                n ≠ l →
+                  ∀ (x : Pi1 ((Z n).edgeMap ((foot O) (anchorOld h j))))
+                    (y : Pi1 ((Z l).edgeMap ((foot O) (anchorOld h j)))),
+                    ¬StableIso ((Z n).arrow (anchorOld h j)) ((Z l).arrow (anchorOld h j)) x y) ∧
+              ∀ (n : ℕ) (U V : Type) [inst : Group U] [inst_1 : Group V] (f : U →* V),
+                Function.Surjective ⇑f →
+                  ∀ (x : Pi1 ((Z n).edgeMap ((foot O) (anchorOld h j)))) (y : V),
+                    ¬StableIso ((Z n).arrow (anchorOld h j)) f x y
+BK.Geo.Skin.Ball.prescription {O : Set E} (h : Old O) {d : ℝ} (j : Fusion.Gap (space O) d) (b : Room O d)
+  (A : Path (Split.o h j) (Split.far j)) [PathConnectedSpace ↑O] (X : Seed O)
+  [Group.FG (Pi1 (X.c.initial (anchorOld h j)))] (hi : Function.Surjective ⇑(boundaryGroup h j X.c.initial))
+  (M : Prescribe.Meridian ((boundaryGroup h j X.c.initial) (peripheral h j b A))) (k : ℕ) (hk : 2 ≤ k) {S : Type}
+  [Group S] [IsSimpleGroup S] [Finite S] (ha : Interp.Nonabelian S) {D : Set (Pi1 (X.c.initial (anchorOld h j)) →* S)}
+  (sel : Prescribe.Selection D) :
+  ∃ w m Z,
+    Prescribe.Outcome (boundaryGroup h j X.c.initial) ((boundaryGroup h j X.c.initial) (peripheral h j b A)) D k w ∧
+      RoundedChoice h j b A X.c w m ∧
+        X.Construction Z m ∧
+          (Z.arrow (anchorOld h j)).ker = (X.arrow (anchorOld h j)).ker ∧
+            (∀ (q : Pi1 (X.c.initial (anchorOld h j)) →* S),
+                Extends (Z.arrow (anchorOld h j))
+                    ((q.comp (X.bulk (anchorOld h j)).symm.toMonoidHom).comp (X.arrow (anchorOld h j))) ↔
+                  q ∉ D) ∧
+              defect (Z.arrow (anchorOld h j)) S = Nat.card ↑D ∧
+                (D.Nonempty → LeastOrder (Z.arrow (anchorOld h j)) (Nat.card S))
+BK.Geo.Skin.Example.test :
+  ∃ r,
+    ∃ (j : Fusion.Gap (space Example.openSet) r) (b : Room Example.openSet r),
+      ∃ A,
+        ∀ (w : Attach.Pre (Pi1 (anchorOld Example.old j))),
+          ∃ m Z,
+            Realizes Example.old m Example.cap j b A w ∧
+              Example.input.Construction Z m ∧
+                Function.Bijective ⇑(induced (foot Example.openSet) (anchorOld Example.old j)) ∧
+                  RegularDisk Example.openSet Z.locus Z.disk
+'BK.Geo.Skin.Ball.realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BK.Geo.Skin.Ball.tower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BK.Geo.Skin.Ball.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BK.Geo.Skin.Ball.disk_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BK.Geo.Skin.Ball.prescription' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BK.Geo.Skin.Example.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+Full sphere inclusion, disk image, boundary, regularity and quotient checked.

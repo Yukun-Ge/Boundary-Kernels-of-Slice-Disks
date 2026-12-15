@@ -1,0 +1,2591 @@
+% This file is self-contained. Run pdflatex three times.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage{microtype,enumitem,tikz,fancyhdr}
+\usetikzlibrary{arrows.meta,decorations.markings}
+\usepackage[textwidth=152.5mm,textheight=230.3mm,top=33.6mm,headheight=14pt,headsep=9pt,footskip=18pt]{geometry}
+\usepackage[unicode,pdfencoding=auto]{hyperref}
+\definecolor{ink}{HTML}{17365F}
+\definecolor{accent}{HTML}{165DB3}
+\hypersetup{pdftitle={Distinguishing slice disks with the same boundary kernel},
+  pdfsubject={Slice disks, local knotting and extensions of representations},
+  pdfauthor={Yukun Ge},colorlinks=true,linkcolor=ink,citecolor=accent,urlcolor=accent}
+\title{Distinguishing slice disks\\[3pt]with the same boundary kernel}
+\author{Yukun Ge\\[2pt]{\small Dyson School of Design Engineering, Imperial College London}}
+\date{}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[C]{\small\scshape Distinguishing slice disks with the same boundary kernel}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.32pt}
+\fancypagestyle{front}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\makeatletter
+\renewcommand{\maketitle}{%
+  \thispagestyle{front}%
+  \begingroup\centering
+    {\LARGE\bfseries\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \endgroup
+  \vspace{2pt}}
+\makeatother
+\newtheorem{thm}{Theorem}[section]
+\newtheorem*{squarepair}{Proposition A}
+\newtheorem*{separateprop}{Supplementary proposition}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{lem}[thm]{Lemma}
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{ex}[thm]{Example}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\A}{\mathcal A}
+\newcommand{\I}{\mathcal I}
+\newcommand{\B}{\mathcal B}
+\newcommand{\X}{\mathcal X}
+\newcommand{\E}{\mathcal E}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Orb}{\mathcal O}
+\newcommand{\Lau}{\Lambda}
+\newcommand{\HFK}{\widehat{\mathrm{HFK}}}
+\newcommand{\nn}[1]{\langle\!\langle #1\rangle\!\rangle}
+\newcommand{\wt}[1]{\widetilde{#1}}
+\newcommand{\into}{\hookrightarrow}
+\newcommand{\onto}{\twoheadrightarrow}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Epi}{Epi}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\br}{br}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv~#1}}
+\newcommand{\refdoi}[2]{\href{https://doi.org/#1}{#2}}
+\setlist[enumerate]{label=\textup{(\roman*)},leftmargin=2.2em,itemsep=2pt,topsep=4pt,parsep=0pt}
+\setlength{\parindent}{1.35em}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\abovecaptionskip}{6pt}
+\setlength{\belowcaptionskip}{1pt}
+\setlength{\textfloatsep}{14pt plus 2pt minus 3pt}
+\setlength{\intextsep}{13pt plus 2pt minus 2pt}
+\setcounter{secnumdepth}{2}
+\clubpenalty=9000 \widowpenalty=9000 \displaywidowpenalty=9000
+\raggedbottom
+% Copyable delimiters and large operators in pdfTeX.
+\ifdefined\pdfglyphtounicode
+\pdfglyphtounicode{parenleftbig}{0028}
+\pdfglyphtounicode{parenleftBig}{0028}
+\pdfglyphtounicode{parenleftbigg}{0028}
+\pdfglyphtounicode{parenleftBigg}{0028}
+\pdfglyphtounicode{parenrightbig}{0029}
+\pdfglyphtounicode{parenrightBig}{0029}
+\pdfglyphtounicode{parenrightbigg}{0029}
+\pdfglyphtounicode{parenrightBigg}{0029}
+\pdfglyphtounicode{bracketleftbig}{005B}
+\pdfglyphtounicode{bracketleftBig}{005B}
+\pdfglyphtounicode{bracketleftbigg}{005B}
+\pdfglyphtounicode{bracketleftBigg}{005B}
+\pdfglyphtounicode{bracketrightbig}{005D}
+\pdfglyphtounicode{bracketrightBig}{005D}
+\pdfglyphtounicode{bracketrightbigg}{005D}
+\pdfglyphtounicode{bracketrightBigg}{005D}
+\pdfglyphtounicode{braceleftbig}{007B}
+\pdfglyphtounicode{braceleftBig}{007B}
+\pdfglyphtounicode{braceleftbigg}{007B}
+\pdfglyphtounicode{braceleftBigg}{007B}
+\pdfglyphtounicode{bracerightbig}{007D}
+\pdfglyphtounicode{bracerightBig}{007D}
+\pdfglyphtounicode{bracerightbigg}{007D}
+\pdfglyphtounicode{bracerightBigg}{007D}
+\pdfglyphtounicode{angbracketleftbig}{27E8}
+\pdfglyphtounicode{angbracketleftBig}{27E8}
+\pdfglyphtounicode{angbracketleftbigg}{27E8}
+\pdfglyphtounicode{angbracketleftBigg}{27E8}
+\pdfglyphtounicode{angbracketrightbig}{27E9}
+\pdfglyphtounicode{angbracketrightBig}{27E9}
+\pdfglyphtounicode{angbracketrightbigg}{27E9}
+\pdfglyphtounicode{angbracketrightBigg}{27E9}
+\pdfglyphtounicode{summationdisplay}{2211}
+\pdfglyphtounicode{summationtext}{2211}
+\pdfglyphtounicode{productdisplay}{220F}
+\pdfglyphtounicode{producttext}{220F}
+\pdfglyphtounicode{uniondisplay}{22C3}
+\pdfglyphtounicode{uniontext}{22C3}
+\pdfglyphtounicode{intersectiondisplay}{22C2}
+\pdfglyphtounicode{intersectiontext}{22C2}
+\pdfglyphtounicode{circleplusdisplay}{2A01}
+\pdfglyphtounicode{circleplustext}{2A01}
+\fi
+
+\begin{document}
+\maketitle
+\begin{abstract}
+\noindent
+We propose an affirmative answer to Meier and Miller's Question~1.6.
+Two smooth disks for the square knot have the same kernel on fundamental
+groups, yet a representation into the symmetric group on three letters
+extends over only one of them. This distinction survives local knotting
+and boundary motion. More generally, starting with any smooth slice disk
+whose boundary has nonunit Alexander polynomial, we construct infinitely
+many pairwise inequivalent disks with its kernel and marked knot Floer
+element. Divisibility in the rational Alexander module distinguishes them.
+For $J\#(-J)$ with $J$ nontrivial, a second family preserves even the
+integral Alexander module map and any fixed derived quotient. We separate
+its members by prescribing which finite~group~representations~extend.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+Let $D$ be a smooth, properly embedded disk in $B^4$ with boundary the knot
+$K\subset S^3$. Write $X_K$ and $X_D$ for the exteriors. We study the inclusion and its kernel
+\[
+ i_D\colon G_K=\pi_1(X_K)\longrightarrow G_D=\pi_1(X_D),
+ \qquad N_D=\ker i_D .
+\]
+Fix the boundary, a basepoint and a positive meridian $\mu$. In the locally flat category we use complements throughout. In the smooth case radial expansion in compatible tubular neighborhoods identifies their groups and inclusion maps with those of the exteriors. The choice of path to the target basepoint does not affect $N_D$. A disk is \emph{homotopy-ribbon} if $i_D$ is onto. A
+\emph{ribbon} disk admits a radial Morse presentation without interior
+maxima. Reading exterior handles inward shows that every ribbon disk is homotopy-ribbon.
+
+Two disks are isotopic modulo local knotting if one can take an interior
+connected sum of each with a possibly different $2$-knot and then
+isotope the resulting disks \cite[Definition 2.1]{MM}. We use
+\emph{topological LK-equivalence} to allow locally flat $2$-spheres in
+$S^4$ and ambient topological isotopy. We allow boundary motion in this equivalence, but compare kernels and Floer elements using the fixed boundary.
+
+Miller and Powell \cite[Proposition 6.1]{MP} proved that local knotting
+preserves $N_D$. Meier and Miller \cite[Question 1.6]{MM} ask whether
+equal kernels can occur for two disks that remain topologically
+nonisotopic relative to the boundary after local knotting. The kernel determines
+the abstract image $G_K/N_D$. Whether a representation of that image
+extends over $G_D$ also depends on the inclusion of the image in $G_D$.
+
+\phantomsection\label{pair:statement}
+\begin{squarepair}[A pair for Question 1.6]
+The square knot bounds two smooth disks $D_0,D_1$ with
+$N_{D_0}=N_{D_1}$ that are topologically LK-inequivalent. This holds
+even if the boundary is allowed to move.
+\end{squarepair}
+
+The proof on page~\pageref{pair:proof} uses one band and one
+$\mathfrak S_3$ representation. It is independent of the Floer and
+Alexander module calculations and of both infinite families. Appendix~\hyperref[app:v9]{T} gives the formal hypotheses.
+The square knot already bounds the ribbon disk $D_0$. The
+slice--ribbon conjecture asks for the existence of a ribbon disk
+for each slice knot and remains a separate question.
+
+\clearpage
+\subsection{The square knot and one representation}\label{pair:proof}
+\begin{proof}[Proof of Proposition A]
+Let $T^\circ$ be a trefoil arc in a ball, obtained by deleting a small
+trivial arc from the right-handed trefoil $T$. The product disk
+$D_0=T^\circ\times[0,1]$ in $B^3\times[0,1]$, with corners rounded,
+has boundary $K=T\#(-T)$ \cite[\S3]{MM}. Its exterior retracts to one
+end. Restoring the trivial arc exterior along an annulus preserves the
+group, since that annulus induces an isomorphism on the added side.
+Thus $i_0=i_{D_0}$ maps onto
+\[
+ G=G_{D_0}\cong G_T=\langle\mu,\nu\mid \mu\nu\mu=\nu\mu\nu\rangle.
+\]
+Use that end to lift the two meridians to $G_K$. Let $G'=[G,G]$.
+For a word $R$, write $\nn{R}$ for its normal closure. Set
+\[
+ u=\nu\mu^{-1},\qquad z_i=\mu^i(x\mu^{-1})\mu^{-i},
+ \qquad w=z_1u .
+\]
+By the group calculation in Lemma~\ref{lem:geometry}, a band with
+this word followed by the reversed concordance gives a smooth disk
+$D_1=D_0(w)$ with
+\[
+ G_{D_1}=(G*\langle x\rangle)/\nn{xw\mu^{-1}w^{-1}},
+ \qquad i_1=j i_0 .
+\]
+Here $j$ is the old-factor map. In brief, a birth adds $x$ and a saddle
+identifies $x$ with $w\mu w^{-1}$. The knot group at the outgoing end
+maps onto the concordance exterior group, so gluing its reflection
+identifies both copies of the latter group. Reflected basing paths
+then give the same map at the two ends. This last step identifies
+the actual boundary map $i_1$, essential for testing extension.
+
+\smallskip\noindent\emph{Equality of kernels.}
+We specialize Lemma~\ref{lem:embed}(i). In the exponent
+kernel presentation \eqref{eq:shift}, put $u_i=\mu^iu\mu^{-i}$.
+The relations over $G'$ are
+$z_i=w_iw_{i+1}^{-1}$ with $w_i=z_{i+1}u_i$.
+Indeed $x=z_0\mu$ gives $z_0=w_0w_1^{-1}$, and conjugation
+by $\mu$ shifts all indices up by one. If $h\in G'$ dies, a word
+expressing it as a product of conjugates of
+relators and their inverses uses only finitely many indices, say
+$a\le i\le b$. Set $z_i=1$ for $i>b$ and solve the relations downwards
+to $a$ inside $G'$. Set unused generators to $1$. This evaluation fixes
+$G'$ and kills all the relators used, so $h=1$. The exponent map
+detects the remaining old elements. Thus $j$ is injective and
+$N_{D_1}=N_{D_0}$.
+
+\smallskip\noindent\emph{Failure of extension.}
+In $\mathfrak S_3=\langle r,s\mid r^3=s^2=1,\ srs=r^{-1}\rangle$
+take $q(\mu)=s$ and $q(\nu)=rs$. Both sides of the braid relation
+map to $r^{-1}s$. The boundary map $q i_0$ factors through the common
+quotient. An extension over $G_{D_1}$ must restrict to $q$ on $G$
+because $i_0$ is onto. It must send $x$ to a conjugate $r^a s$ of
+$s$. Then $u,z_1,w$ map to $r,r^{-a},r^{1-a}$ respectively, and
+$x=w\mu w^{-1}$ forces
+\[
+ a\equiv 2(1-a)\pmod 3,\qquad\text{hence}\qquad 0\equiv 2\pmod 3.
+\]
+
+\noindent\emph{Local knotting.}
+Every representation killing $N_{D_0}$ extends across the surjection
+$i_0$. The preceding one kills $N_{D_1}$ and fails to extend.
+To see why this distinction persists, recall that
+local knotting gives a meridional amalgam containing the old group as a
+retract (Lemma~\ref{lem:lk}). The new boundary map factors through
+the inclusion of that retract. Thus its kernel is unchanged, and
+restriction and composition with the retraction preserve the set of
+extendible boundary maps in both directions. A boundary homeomorphism
+induced by a homeomorphism of pairs simply relabels all these maps by
+one bijection. Consequently no choices of the two local knots can
+make the pairs homeomorphic, even with boundary motion. In particular
+there is no isotopy relative to the boundary.
+\end{proof}
+
+\clearpage
+\subsection{Infinite families}
+Fix a decoration $P$ on $K$ and write $t_D=t_{D,P}$ for the
+image of the unknot generator under the punctured disk map
+\cite[\S4]{JZ}. All comparisons use this decoration.
+
+\begin{thm}\label{thm:alex}
+Let $D$ be any smooth slice disk for $K$ with
+$\Delta_K\ne 1$ up to units. There are infinitely many smooth disks $D_k$
+for $K$ such that
+\begin{enumerate}
+\item $N_{D_k}=N_D$ in $G_K$ and $t_{D_k}=t_D$ in the marked $\HFK(K;\F_2)$,
+\item the $D_k$ are pairwise topologically LK-inequivalent, and
+\item no $D_k$ is topologically LK-equivalent to a locally flat
+homotopy-ribbon disk.
+\end{enumerate}
+Each disk is obtained by adding one minimum, two saddles and one maximum to $D$.
+\end{thm}
+
+When $D$ is ribbon each new disk has a presentation with one maximum.
+A presentation with no maxima would make it ribbon, contrary to (iii).
+
+\begin{cor}\label{cor:61}
+For $K=6_1$ and for $K=\#^m 9_{46}$ with $m\ge 1$, the set $\D(K)$ of
+smooth disk classes relative to the boundary modulo local knotting is
+infinite. Infinitely many classes lie outside the image of the map
+$\iota_K$ from homotopy-ribbon disks in \cite[\S1.1]{MM}.
+\end{cor}
+\begin{proof}
+We use the corrected identifications in \cite[Lemma~1]{FTc}
+for the family of \cite[\S7]{FT}. The ribbon knots $K(-2)=6_1$ and
+$K(0)=9_{46}$ have Seifert matrices $V_{-2}$ and $V_0$, where
+\[
+ V_n=\begin{pmatrix} n&2\\1&0\end{pmatrix},\qquad
+ \det(tV_n-V_n^T)=-(2t-1)(t-2)=t(t-2)(t^{-1}-2).
+\]
+The polynomial is a nonunit. Boundary connected sum of the disks and
+multiplicativity give the nonunit condition for $\#^m9_{46}$ as well.
+Apply Theorem~\ref{thm:alex} and restrict the equivalence relation.
+\end{proof}
+This corollary would contradict the finiteness conjecture for $\D(K)$ immediately
+following Question 1.4 of \cite{MM}. Question 1.4 itself asks about
+finiteness of the \emph{image} of $\iota_K$ and is left open here.
+
+\subsection{Preserving the Alexander map}
+Write $G^{(0)}=G$, $G^{(j+1)}=[G^{(j)},G^{(j)}]$ and
+$G'=G^{(1)}$. The integral Alexander module is $G'/G''$ with the
+action of $t$ given by conjugation by a meridian.
+The next theorem also applies when $\Delta_J=1$.
+
+\begin{thm}\label{thm:prod}
+For a nontrivial knot $J$ with reverse mirror $-J$, let $K=J\#(-J)$ and let $D_0$ be its
+product ribbon disk. For each fixed $d\ge 2$ there are infinitely many
+smooth disks $E_n$ satisfying \textup{(i)--(iii)} of
+Theorem~\ref{thm:alex} with $D=D_0$. In addition, there are injections
+$j_n\colon G_{D_0}\into G_{E_n}$ satisfying $i_{E_n}=j_n i_{D_0}$ and
+inducing isomorphisms
+\[
+ G_{D_0}/G_{D_0}^{(d)}
+ \ \xrightarrow{\ \cong\ }\ G_{E_n}/G_{E_n}^{(d)}.
+\]
+In particular the integral Alexander modules are isomorphic compatibly
+with the full maps from the knot. Each $E_n$ has minimum possible
+number of maxima equal to one. If $\Delta_J=1$, one family works for all
+$d$ simultaneously.
+\end{thm}
+
+One can also require, for any preassigned bound $B$, that every boundary
+representation into a group of order at most $B$ extend over $E_n$ exactly
+when it extends over $D_0$. Larger finite groups separate the disks.
+The precise prescription of extendible representations is
+Theorem~\ref{thm:prescribe}.
+
+\subsection{Relation to earlier work}
+Meier and Miller \cite[Theorem 3.2]{MM} already produce infinitely many
+classes relative to the boundary for $J\#(-J)$ by varying the kernel.
+Their classification for generalized square knots concerns fibered
+homotopy-ribbon disks. Conway's result
+\cite[Corollary 1.8]{Con} assumes two homotopy-ribbon disks with
+aspherical exteriors and conditions on a common group. Our new disks have nonsurjective boundary maps.
+Park and Powell \cite{PP} study surjectivity on integral Alexander
+modules in a ribbon obstruction. Here the position of the boundary
+image in the rational module detects local knotting classes even when
+the kernel is fixed. The finite group construction separates disks with identical Alexander maps.
+
+We use the doubled ribbon concordance from Zemke's proof of Floer
+injectivity \cite{Z}. Dix \cite[Example~3.2.2]{Dix} exhibited a failure
+of extension into $\mathrm{SL}_2(\mathbb C)$ for a trefoil concordance.
+The relative group presentation in Proposition~A agrees with his after
+a change of generators, as shown in Example~\ref{ex:cyclic}. We apply
+a finite target to a pair of disk boundary maps and prove that the
+obstruction persists under local knotting.
+
+Section~\ref{sec:double} supplies the marked group calculation and the
+injection. Section~\ref{sec:small} proves invariance and gives an
+$\mathfrak S_4$ example preserving the integral Alexander map.
+Sections~\ref{sec:height} and~\ref{sec:finite} prove the two family
+results separately. Section~\ref{sec:a5} gives a disk first detected
+at order $60$. Section~\ref{sec:scope} compares the examples and
+includes a separate argument relating height to finite detection.
+
+\section{A band and its reverse}\label{sec:double}
+Set $G=G_D$ and use $\mu$ also for its image in $G$.
+Both $G_K$ and $G$ have infinite cyclic abelianization generated by
+the meridian, by Alexander duality. We compose paths in traversal order.
+
+\begin{lem}[The exterior of the double]\label{lem:geometry}
+For any $w\in G_K*\langle x\rangle$, a ribbon concordance $R$ from
+$K$ to a knot $L$ with one birth and one saddle can be chosen so that
+appending $R$ and its time reverse $\bar R$ to $D$ gives a disk $D(w)$
+with
+\begin{equation}\label{eq:pres}
+ G_{D(w)}\cong
+ (G*\langle x\rangle)/\nn{xw\mu^{-1}w^{-1}},
+ \qquad i_{D(w)}=j i_D .
+\end{equation}
+Here $j$ is the natural homomorphism from $G$, and the old coefficients
+in $w$ are mapped by $i_D$. With matching markings,
+$t_{D(w)}=t_D$.
+\end{lem}
+
+\begin{proof}
+\emph{Based paths and the attaching word.}
+Create a split unknot $U$ in a ball disjoint from $K$ and its basing
+path. The split sphere and a path through it give the link group
+$G_K*\langle x\rangle$. The birth adds a free generator to the
+exterior, and the split level includes by this same free product.
+Choose paths $\alpha_x,\alpha_\mu$ from $*$ to $p_x,p_\mu$ on the
+new and old peripheral tori, respectively, compatible with the
+splitting. Let $m_x,m_\mu$ be the local positive meridians, so
+\[
+ x=[\alpha_x m_x\alpha_x^{-1}],\qquad
+ \mu=[\alpha_\mu m_\mu\alpha_\mu^{-1}].
+\]
+Represent $\alpha_x^{-1}w\alpha_\mu$ by an arc $\gamma$ from
+$p_x$ to $p_\mu$, as in Figure~\ref{fig:paths}. More precisely,
+choose a path in that relative homotopy class, move its interior off
+the tori and fix short end collars. Relative general position gives a
+smooth embedded arc because $1+1<3$. Extend the ends radially to the
+link. A sufficiently narrow band along the core misses the link
+except at its attaching arcs. Orient $U$ and choose the ends
+compatibly with oriented fusion. The normal plane bundle over the
+interval is trivial, so the end directions extend.
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,thick,font=\small]
+\tikzset{along/.style={postaction={decorate},decoration={markings,mark=at position .52 with {\arrow[scale=1.45]{stealth}}}}}
+\coordinate (x) at (0,0);\coordinate (o) at (3.15,1.16);\coordinate (m) at (6.30,0);
+\draw[ink,along] (o) -- node[above left] {$\alpha_x$} (x);
+\draw[ink,along] (o) -- node[above right] {$\alpha_\mu$} (m);
+\draw[accent,along,line width=1.1pt] (x) -- node[above] {$\gamma$} (m);
+% The short tangent keeps both wings of each arrow clear of the curve.
+% Reflecting in x preserves the original, opposite senses on the page.
+\foreach \pt/\side in {x/-1,m/1}{
+  \begin{scope}[shift={(\pt)},xscale=\side]
+    \draw[ink,line width=.88pt,line cap=round]
+      (.74,-.105) -- (.74,-.145)
+      .. controls (.74,-.40) and (.25,-.44) .. (0,0);
+    \draw[ink,line width=.88pt,-{Stealth[length=2.45mm,width=2.25mm,inset=.44mm]}]
+      (0,0) .. controls (.25,.44) and (.74,.40) .. (.74,.145)
+      -- (.74,-.105);
+  \end{scope}
+}
+\node[left] at (-.88,.035) {$m_x$};\node[right] at (7.18,.035) {$m_\mu$};
+\foreach \p in {o,x,m} \fill[ink] (\p) circle (1.6pt);
+\node[above] at (o) {$*$};
+\node[below,xshift=2.6pt] at (x) {$p_x$};\node[below,xshift=-2.6pt] at (m) {$p_\mu$};
+\node[align=left,anchor=west] at (8.48,.75) {$w=[\alpha_x\gamma\alpha_\mu^{-1}]$};
+\node[align=left,anchor=west] at (8.48,.12) {From the new component};
+\node[align=left,anchor=west] at (8.48,-.30) {to the old component.};
+\end{tikzpicture}
+\caption{\small Based paths for the band word. The two loops stand for
+positive meridians in their oriented normal planes. The diagram records
+the marking, leaving the embedding of the band unspecified.}
+\label{fig:paths}
+\end{figure}
+
+The saddle adds a single exterior $2$-handle
+\cite[Chapter~2, Figure~2.2]{Dix}. To read its attaching curve,
+take the annulus of normal meridian circles over the core of the
+saddle. A parallel of the core transports one positive meridian
+to the other. Cutting this annulus open along that parallel
+gives the based attaching word, up to orientation,
+\[
+ [\alpha_x m_x\gamma m_\mu^{-1}\gamma^{-1}\alpha_x^{-1}]
+ =xw\mu^{-1}w^{-1},\qquad w=[\alpha_x\gamma\alpha_\mu^{-1}].
+\]
+Changing the end parallels by meridian powers replaces $w$ by
+$x^a w\mu^b$ and conjugates the relator by $x^a$. Reversing the
+entire attaching loop also preserves its normal closure.
+Inverting $w$ alone can change the extension test
+(Example~\ref{ex:cyclic}). The oriented trace is connected with two
+boundary components and Euler characteristic zero, hence an annulus.
+We write $D(w)$ for a chosen realization without asserting uniqueness
+up to isotopy.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,thick,>=stealth,font=\small]
+\draw[black!35,densely dashed] (6.30,-.26)--(6.30,2.04);
+\draw[ink,line width=1.05pt] (0,1.25)--(2.8,1.25)
+ .. controls (3.4,1.25) and (3.85,.82) .. (4.32,.82)
+ --(8.28,.82) .. controls (8.75,.82) and (9.2,1.25) .. (9.8,1.25)--(12.6,1.25);
+\draw[accent,line width=1.05pt] (1.28,.32)--(2.8,.32)
+ .. controls (3.4,.32) and (3.85,.82) .. (4.32,.82)
+ (8.28,.82) .. controls (8.75,.82) and (9.2,.32) .. (9.8,.32)--(11.32,.32);
+\foreach \a/\b in {1.28/.32,4.32/.82,8.28/.82,11.32/.32}
+ \fill[ink] (\a,\b) circle(2pt);
+\node[above] at (.3,1.25) {$K$};
+\node[above] at (2.46,1.25) {$K$};
+\node[above] at (10.14,1.25) {$K$};
+\node[above] at (12.3,1.25) {$K$};
+\node[below,accent] at (2.5,.32) {$U$};
+\node[below,accent] at (10.1,.32) {$U$};
+\node[above,fill=white,inner sep=2pt] at (6.3,.94) {$L$};
+\node[below,font=\small] at (1.28,.22) {birth};
+\node[below,font=\small] at (11.32,.22) {death};
+\node[below,font=\small] at (4.32,.66) {fusion};
+\node[below,font=\small] at (8.28,.66) {fission};
+\draw[->,thin,ink] (.12,2.05)--node[midway,fill=white] {$R$} (6.05,2.05);
+\draw[->,thin,ink] (6.55,2.05)--node[midway,fill=white] {$\bar R$} (12.48,2.05);
+\end{tikzpicture}
+\caption{\small The component graph of the collar, read from left to right.
+Each edge records a link component. Reflection fixes the middle exterior
+$X_L$ pointwise. The band word specifies the embedding at the fusion.}
+\label{fig:movie}
+\end{figure}
+
+\smallskip\noindent\emph{The free boundary.}
+Let $G_R$ be the group of the exterior of $R$. From the $L$ end
+the relative handles have indices $2$ and $3$, so $G_L\onto G_R$.
+Glue to the time reverse by the identity on $X_L$ and base the
+double there. Reflection identifies the two maps from $G_L$.
+Van Kampen gives the fold
+\[
+  G_R*_{G_L}G_R \longrightarrow G_R .
+\]
+It is an isomorphism. The pushout relations identify the two copies
+of every element by surjectivity from $G_L$, so either inclusion
+inverts the fold. Use a path from the middle to the first $K$ end and
+its reflection to the second. Both based end maps now equal the
+same homomorphism $a\colon G_K\to G_R$.
+
+Gluing the first end to $X_D$ gives the pushout of $a$ and $i_D$.
+In the relative presentation this substitutes the old coefficients
+by $i_D$, giving
+\[
+ V=(i_D*\id)(w),\qquad
+ Q=(G*\langle x\rangle)/\nn{xV\mu^{-1}V^{-1}}.
+\]
+Write $j\colon G\to Q$ and $b\colon G_R\to Q$ for the structure
+maps. The free end induces $ba$, which equals $ji_D$ by the pushout
+identity. This proves both assertions in \eqref{eq:pres} without
+assuming surjectivity of $i_D$.
+
+\smallskip\noindent\emph{The decorated map.}
+Puncture $D$ in a standard ball to obtain the decorated concordance
+$C_D$ defining $t_{D,P}$ \cite[\S4]{JZ}. Use two parallel dividing
+arcs on $R$ and their reflections on $\bar R$, returning to the
+same decoration $P$. The two constructions of the hat cobordism
+map agree by \cite[Theorem~1.4]{JZc}. Functoriality and the reverse
+identity \cite[proof of Theorem~1.1, equation~(9) in the preprint]{Z}
+give
+\[
+ t_{D(w),P}=F_{\bar R}F_R F_{C_D}(1)=F_{C_D}(1)=t_{D,P}.\qedhere
+\]
+\end{proof}
+
+\subsection{When the old group embeds}
+The pushout in Lemma~\ref{lem:geometry} need not preserve an injection
+by formal properties alone. We prove injectivity for two classes of words.
+Our proof imposes no residual finiteness condition on the disk group.
+
+Let $H=G'$, put $z=x\mu^{-1}$, and write
+\[
+ z_i=\mu^i z\mu^{-i},\qquad h_i=\mu^i h\mu^{-i}\quad(h\in H).
+\]
+In $G*\langle z\rangle$ the kernel of the exponent map sending $\mu$
+to $1$ and $z$ to $0$ is
+$P=H*F(z_i\mid i\in\Z)$. Indeed the semidirect product of this free
+product by the shift $\sigma$, acting on $H$ by conjugation by $\mu$,
+recovers $G*\langle z\rangle$ by identifying $z_0$ with $z$.
+Suppose the evaluated word $w$ has exponent zero and put
+$w_i=\sigma^i(w)$. Substituting $x=z\mu$ in \eqref{eq:pres} gives
+$z=w\mu w^{-1}\mu^{-1}=w_0 w_1^{-1}$. Hence
+\begin{equation}\label{eq:shift}
+ G_{D(w)}\cong
+ \left(P/\nn{ z_i w_{i+1}w_i^{-1}\mid i\in\Z}\right)
+       \rtimes_\sigma\langle\mu\rangle .
+\end{equation}
+The normal closure inside $P$ on the right is shift invariant, so these
+are all the relations required in the exponent kernel.
+
+\begin{lem}\label{lem:embed}
+In either of the following cases $j$ in \eqref{eq:pres} is injective.
+\begin{enumerate}
+\item $w$ belongs to the subgroup generated by $H$ and $z_i$ with $i\ge 1$.
+\item $w=z_0^{c_0}z_1^{c_1}\cdots z_r^{c_r}b$, where $b\in H$,
+$r\ge 0$, $c_i\in\Z$ and $c_r\ne 0$.
+\end{enumerate}
+Consequently $N_{D(w)}=N_D$.
+\end{lem}
+\begin{proof}
+If $h\in H$ dies in \eqref{eq:shift}, it is a finite product in $P$ of
+conjugates of shifted relators and their inverses. Choose an interval
+$[a,B]$ containing all their indices. It suffices to give values for the
+$z_i$ in some group containing $H$ injectively so that
+\begin{equation}\label{eq:interval}
+ z_i w_{i+1}=w_i \qquad(a\le i\le B).
+\end{equation}
+This defines a homomorphism on $P$ fixing the embedded copy of $H$
+and killing the relevant relators. It forces $h=1$. There is no need
+for the assignments to respect the shift. The exponent map detects
+all old elements outside $H$.
+
+In case (i) put all $z_i=1$ for $i>B$ and solve
+$z_i=w_iw_{i+1}^{-1}$ downwards from $B$ to $a$. Both words on the
+right involve only indices greater than $i$.
+
+In case (ii) begin with $z_a,\ldots,z_{a+r}=1$ and solve upwards.
+At step $i$ the only unknown is $z_{i+r+1}$, which occurs in a single
+block of exponent $c_r$ in $w_{i+1}$. Moving known factors to the two
+sides gives $z_{i+r+1}^{c_r}=g$ in the group constructed so far.
+To adjoin a root, embed any current group $L$ diagonally in
+$L^m\rtimes C_m$ with $m=|c_r|$, where a generator $\tau$ cyclically
+permutes the factors. Then
+\[
+ \big((g,1,\ldots,1)\tau\big)^m=(g,\ldots,g).
+\]
+Use the inverse of this root if $c_r<0$. The diagonal embedding
+preserves all previous equations. After finitely many steps we have
+\eqref{eq:interval}. In both cases unused variables may be sent to $1$.
+The kernel equality follows from $i_{D(w)}=ji_D$.
+\end{proof}
+
+\section{Extension from the boundary image}\label{sec:small}
+For a finite group $F$ define two sets of actual homomorphisms
+\[
+ \B_F(D)=\{\rho\in\Hom(G_K,F)\mid N_D\subseteq\ker\rho\},\qquad
+ \X_F(D)=\{f i_D\mid f\in\Hom(G_D,F)\}.
+\]
+The first set consists of maps factoring through the boundary image,
+and the second is the subset of maps extending to the whole disk group.
+Define
+\begin{equation}\label{eq:defect}
+ e_F(D)=|\B_F(D)\setminus\X_F(D)|,\qquad
+ \omega(D)=\min\{|F|\mid e_F(D)>0\},
+\end{equation}
+with minimum $\infty$ for the empty set. The count $e_F$ concerns distinct boundary maps. It does not count their extensions.
+
+\begin{lem}\label{lem:lk}
+Both $e_F$ and $\omega$ are invariant under topological LK-equivalence.
+They take the values $0$ and $\infty$, respectively, on every
+homotopy-ribbon disk.
+\end{lem}
+\begin{proof}
+Take a locally flat $2$-knot $S\subset S^4$.
+Choose a standard ball pair $(B^4,B^2)$ at each summing point,
+away from the disk boundary. Radial projection retracts the
+complement of the flat disk in the ball onto the complement of the
+equatorial circle in its boundary. Their common group is infinite
+cyclic, generated by a meridian. Taking collars, van Kampen first
+shows that removing the interior of each summing ball preserves the
+corresponding complement group. Gluing the punctured pairs with
+compatible meridian signs then gives
+\begin{equation}\label{eq:amalgam}
+ G_{D\#S}=G_D*_{\langle\mu\rangle}G_S,\qquad
+ i_{D\#S}=\ell i_D ,
+\end{equation}
+where $\ell$ is the old structure map. Compare
+\cite[Proposition~6.1]{MP}. This argument uses only the local flat
+charts at the summing points.
+
+The identity on $G_D$ and the meridional abelianization
+$G_S\to\Z\to G_D$, $1\mapsto\mu$, agree on the shared subgroup.
+They induce a retraction $r$ with $r\ell=\id_{G_D}$. In particular
+$N_{D\#S}=N_D$. Composing an extension with $r$ gives one after
+summing, and restricting along $\ell$ gives one before summing.
+Thus $\X_F$ is unchanged as a set of boundary maps. This argument
+does not count the possible extensions of an individual map.
+
+For a homeomorphism of pairs, choose compatible basepoint paths
+so that the induced isomorphisms $a$ on boundary groups and $b$
+on disk groups satisfy $b i_D=i_{D'}a$. Precomposition by $a$
+carries both $\B_F(D')$ and $\X_F(D')$ bijectively to their
+counterparts for $D$. Indeed $a(N_D)=N_{D'}$ and
+$(f i_{D'})a=(fb)i_D$. Independent sums and boundary motion
+therefore preserve \eqref{eq:defect}. Finally, if $i_D$ is onto,
+the quotient property gives $\X_F(D)=\B_F(D)$.
+\end{proof}
+
+\begin{lem}\label{lem:solv}
+Let $d\ge2$ and suppose $w$ belongs to the $(d-1)$st derived subgroup
+of the exponent kernel $P$ before taking the quotient in
+\eqref{eq:shift}. Then $j$ induces an isomorphism
+$G/G^{(d)}\to G_{D(w)}/G_{D(w)}^{(d)}$ compatible with the
+boundary maps.
+\end{lem}
+\begin{proof}
+Write $G^+=G_{D(w)}$. The image of $P$ lies in $(G^+)'$, so $w$
+dies in $G^+/(G^+)^{(d)}$. There $x=\mu$ by \eqref{eq:pres}, proving
+surjectivity. Let $s\colon G*\langle x\rangle\to G/G^{(d)}$
+be the quotient on $G$ with $s(x)=\bar\mu$. Since $s(z_i)=1$
+and $s(H)\subseteq(G/G^{(d)})'$, we have
+$s(P^{(d-1)})\subseteq (G/G^{(d)})^{(d)}=1$. Thus $s(w)=1$ and
+$s$ kills the attaching relator. It factors through $G^+$ and
+then through $G^+/(G^+)^{(d)}$, giving a left inverse and hence
+the inverse. For $d=2$, taking commutator subgroups of these
+metabelian quotients identifies the integral Alexander modules,
+including the meridian action.
+\end{proof}
+
+\paragraph{Compact connected targets.}
+For comparison, every homomorphism $G\to L$ into a compact connected
+Lie group extends across \eqref{eq:pres}, for \emph{any} word $w$.
+This is the one-equation degree argument of Gerstenhaber and Rothaus
+\cite{GR}, used in ribbon concordance by Agol \cite{Ag}.
+Write $M$ for the meridian image and $W(X)$ for the evaluation with
+$x\mapsto X$. The self-map of $L$ given by
+\[
+ X\longmapsto XW(X)M^{-1}W(X)^{-1}
+\]
+is homotopic to the identity by moving the displayed constant $M^{-1}$
+to $1$. The degree is one, so the map hits $1$. This gives the
+extension. In particular, for residually finite $G$ this gives another
+proof of injectivity of $j$, since finite groups embed in unitary groups
+via permutation matrices. The extension in a unitary group need not
+land in the original finite subgroup.
+
+\subsection{A two-case calculation for the square knot}
+Use the product disk $D_0$ from Proposition~A. The same product
+description for any $J$ gives a ribbon disk for $J\#(-J)$ with
+group $G_J$. Either end of the product supplies a subgroup of the
+boundary group mapping isomorphically to the disk group.
+
+For the right-handed trefoil $J=T$ take the usual two meridians in one end, with
+\[
+ G_{D_0}=\langle\mu,\nu\mid\mu\nu\mu=\nu\mu\nu\rangle,\qquad
+ u=\nu\mu^{-1},\quad v=\mu u\mu^{-1},\quad z_1=\mu(x\mu^{-1})\mu^{-1}.
+\]
+Use these boundary lifts throughout, and write $[a,b]=aba^{-1}b^{-1}$.
+
+\begin{prop}\label{prop:s4}
+The square knot disks $D_0$ and
+$E=D_0\big([z_1,u][u,v]\big)$ have the same $N_D$, the same marked
+Floer element and isomorphic integral Alexander module maps.
+Nevertheless $e_{\mathfrak S_4}(D_0)=0$ and
+$e_{\mathfrak S_4}(E)=24$. In particular $E$ is topologically
+LK-inequivalent to every homotopy-ribbon disk.
+\end{prop}
+\begin{proof}
+Lemmas~\ref{lem:geometry}, \ref{lem:embed}(i) and \ref{lem:solv}
+with $d=2$ give the equalities, since both commutators are in $P'$.
+Map $\mu,\nu$ to $M=(1234)$ and $N=(1243)$, multiplying permutations
+rightmost first. Direct multiplication gives $MNM=NMN$,
+$U=NM^{-1}=(134)$ and $V=MUM^{-1}=(124)$. The group generated by
+$U,V$ is transitive and a point stabilizer contains a $3$-cycle, so
+it is $\mathfrak A_4$. Together with $M$ it generates $\mathfrak S_4$.
+
+An extension of the induced boundary representation must restrict to
+this map on $G_{D_0}$ by surjectivity. If $X$ is the value of $x$, put
+$Z=M(XM^{-1})M^{-1}$ and $W=[Z,U][U,V]$. We require
+$X=WMW^{-1}$. In particular $X$ is a $4$-cycle, so $Z$ is even.
+Hence $W$ belongs to the Klein four group
+$\mathfrak A_4'$. This group centralizes $M^2$, and the only
+$4$-cycles squaring to $M^2$ are $M$ and $M^{-1}$. For
+$C=(14)(23)=[U,V]$ the two substitutions are
+\[
+\begin{array}{ccccc}
+\toprule
+ X&Z&[Z,U]&W&WMW^{-1}\\ \midrule
+ M&1&1&C&M^{-1}\\
+ M^{-1}&M^2&C&1&M\\ \bottomrule
+\end{array}
+\]
+Neither solves the equation.
+
+For the exact count, every proper subgroup of $\mathfrak S_4$ is
+metabelian. The subgroup of order $12$ is $\mathfrak A_4$, those
+of order $8$ are dihedral, and the smaller orders are at most $6$.
+A map with metabelian image extends by Lemma~\ref{lem:solv}.
+In an epimorphism the two generators are conjugate and odd. Two
+transpositions cannot generate $\mathfrak S_4$, so both are $4$-cycles.
+For each of six choices for the first there are at most four
+noncommuting choices for the second. Simultaneous conjugation of
+$(M,N)$ already gives $24$ pairs, since its centralizer is trivial.
+All are obstructed. The identification of $\B_{\mathfrak S_4}(E)$
+with $\Hom(G_{D_0},\mathfrak S_4)$ follows from kernel equality and
+surjectivity for $D_0$. Apply Lemma~\ref{lem:lk}.
+\end{proof}
+
+\section{Divisibility of the boundary image}\label{sec:height}
+Set $\Lau=\Q[t,t^{-1}]$, a principal ideal domain. Denote by
+$\A_D=(G_D'/G_D'')\otimes_\Z\Q$ the rational Alexander module and
+write $\A_K$ likewise. The marked submodule is
+$\I_D=\im(\A_K\to\A_D)$. We recall the standard dimension calculation
+for clarity, since the disk need not be homotopy-ribbon.
+
+\begin{lem}\label{lem:half}
+For every smooth slice disk the module $\A_D$ is finitely generated
+torsion over $\Lau$, and
+\[
+ \dim_\Q\I_D=\tfrac12\dim_\Q\A_K
+            =\tfrac12\br(\Delta_K),
+\]
+where breadth is the difference between the largest and smallest
+exponents with nonzero coefficient.
+\end{lem}
+\begin{proof}
+Use the meridional infinite cyclic covers and write $H_i(-;\Lau)$
+for their rational homology. The exterior $X=X_D$ is a homology
+circle of finite CW type. The exact sequence for multiplication by
+$t-1$ on its cover chains shows that $t-1$ acts bijectively on
+$H_i(X;\Lau)$ for $i>0$. At $i=1$ use that the connecting map
+$H_1(X;\Q)\to H_0(X;\Lau)$ is an isomorphism, as seen on a
+meridian. Finite generation over $\Lau$ and surjectivity of $t-1$
+exclude any free summand.
+
+The boundary $M=\partial X$ is zero surgery on $K$. Filling the
+longitude gives $H_1(M;\Lau)=\A_K$, since the lifted longitude
+bounds a lift of a Seifert surface and the lifted filling torus is
+$D^2\times\mathbb R$. More explicitly, in the lifted
+Mayer--Vietoris sequence the intersection is $S^1\times\mathbb R$.
+Its $H_1$ maps to zero on both sides, and its $H_0$ injects into
+the sum of the two $H_0$ groups. Thus the isomorphism
+$\A_K\to H_1(M;\Lau)$ is induced by inclusion. Its composite with
+the map to $H_1(X;\Lau)$ is the original boundary map.
+
+Duality and universal coefficients give
+$H_2(M;\Lau)\cong\Lau/(t-1)$, using torsion of $\A_K$. Hence the
+map from this group to $H_2(X;\Lau)$ vanishes. Both covers are
+connected. Suppressing coefficients, the pair sequence gives
+\[
+ 0\longrightarrow H_2(X)\longrightarrow H_2(X,M)
+ \longrightarrow \A_K\longrightarrow H_1(X)
+ \longrightarrow H_1(X,M)\longrightarrow 0 .
+\]
+Up to the involution of $\Lau$, the two relative modules are
+$\Ext^1_\Lau(H_1(X),\Lau)$ and $\Ext^1_\Lau(H_2(X),\Lau)$
+respectively. The Hom terms vanish by torsion. Taking $\Ext^1$
+preserves rational dimension on these modules by cyclic
+decomposition, and the involution also preserves dimension.
+Writing $b_j=\dim_\Q H_j(X;\Lau)$ for $j=1,2$, we obtain
+\[
+ \dim_\Q H_2(X,M;\Lau)=b_1,\qquad
+ \dim_\Q H_1(X,M;\Lau)=b_2 .
+\]
+By exactness the kernel and image of $\A_K\to H_1(X)$ each have
+dimension $b_1-b_2$. The order of $\A_K$ is $\Delta_K$ up to units,
+giving the breadth formula. The stronger statement that the kernel
+is a rational Blanchfield Lagrangian is standard \cite[\S2]{PP}.
+\end{proof}
+
+For an inclusion $I\subset A$ and an irreducible $p\in\Lau$,
+let $I[p]=\ker(p\colon I\to I)$. Define
+\[
+ h(A,I)=\sup\{r\in\Z_{\ge0}\mid
+       I[p]\cap p^r A\ne0\text{ for some irreducible }p\},
+ \qquad h(A,0)=0.
+\]
+For finitely generated torsion $A$ this is finite. Indeed an element
+killed by $p$ has support only in the $p$-primary part, on which
+a fixed power of $p$ vanishes. There are only finitely many primary
+parts. Define
+\begin{equation}\label{eq:delta}
+ \delta(D)=h(\A_D,\I_D)-h(\I_D,\I_D)\ \ge 0 .
+\end{equation}
+The intrinsic term is finite because $\I_D$ is a quotient of $\A_K$.
+One can allow the first term to be infinite for a general module.
+
+\begin{lem}\label{lem:inv}
+The number $\delta$ is invariant under topological LK-equivalence.
+It vanishes if the boundary map on rational Alexander modules is onto.
+\end{lem}
+\begin{proof}
+The common meridian splits the abelianizations in
+\eqref{eq:amalgam}. The amalgam is
+$(G_D'*G_S')\rtimes\langle\mu\rangle$, as follows by combining the meridional semidirect product presentations.
+Abelianizing its exponent kernel and rationalizing gives the pair
+$(\A_D\oplus\A_S,\I_D\oplus0)$. Projection to the first summand
+shows that an old class is divisible by $p^r$ in the sum exactly
+when it was divisible by $p^r$ before. This uses no finiteness
+assumption on the added summand. A homeomorphism of pairs can
+replace $t$ by $t^{-1}$, which permutes the primes up to units.
+Conjugating the boundary map multiplies its module image by a
+power of $t$ and leaves the submodule unchanged. The last claim
+follows from \eqref{eq:delta}.
+\end{proof}
+
+\subsection{Realizing every larger value}
+Let $A=\A_D$, $I=\I_D$ and assume $\Delta_K$ is a nonunit. By
+Lemma~\ref{lem:half} we can take $0\ne y\in I[p]$ for some
+irreducible $p$. Since $I$ is a quotient of $\A_K$, the prime
+$p$ divides $\Delta_K$. Clearing Laurent units and applying Gauss's
+lemma, choose a primitive representative $p\in\Z[t]$ with
+$p(0)\ne0$ and $p(1)=1$. The sign can be fixed since
+$\Delta_K(1)=\pm1$. Scale $y$ by a nonzero integer to clear the
+denominator of a preimage in $\A_K$. We may then represent $y$ by
+an element $b\in G_K'$ mapped into $G'$.
+
+For each integer $k\ge1$ use the polynomial and band word
+\begin{equation}\label{eq:poly}
+ f_k(t)=\frac{1-p(t)^k}{1-t}=\sum_{\ell=0}^r c_\ell t^\ell
+   \in\Z[t],\qquad
+ w(k)=z_0^{c_0}\cdots z_r^{c_r}b,\qquad c_r\ne0 .
+\end{equation}
+The expressions for $z_\ell$ use the chosen boundary meridian. Let
+$D_k=D(w(k))$. The ordering of the blocks is important for
+Lemma~\ref{lem:embed}(ii).
+
+\begin{prop}\label{prop:height}
+Via $j$ the module $A$ embeds in $\A_{D_k}$, with boundary image $I$,
+and
+\begin{align}
+ \A_{D_k}&\cong A^+=(A\oplus\Lau Z)/
+               \langle p^k Z-(1-t)y\rangle,\label{eq:mod}\\
+ h(A^+,I)&=\max\{k,h(A,I)\}.\label{eq:height}
+\end{align}
+\end{prop}
+\begin{proof}
+In the abelianization of the exponent kernel in \eqref{eq:shift}
+let $Z=[z_0]$. The translates $[z_i]=t^iZ$ form one free
+$\Lau$-summand before imposing the relations. The single orbit
+of relators gives precisely
+\[
+ Z=(1-t)[w(k)]=(1-t)(f_k Z+y).
+\]
+This is \eqref{eq:mod}. Since $p^k\ne0$ in a domain, a multiple
+of the displayed module relation with zero $Z$ coefficient must
+vanish. Thus $A$ embeds, and \eqref{eq:pres} identifies the old
+boundary image with the new one.
+
+All old divisibilities persist. Also $p^kZ=(1-t)y\ne0$ lies in
+$I[p]$, since $p$ is coprime to $1-t$. For the upper bound take an
+irreducible $q$ not associated to $p$. As $A^+/A=\Lau/(p^k)$
+has no $q$-torsion, $A\cap q^s A^+=q^s A$ for all $s\ge0$.
+For $q=p$ and $s>k$, we have $p^sZ=0$ because $py=0$.
+Consequently $p^s A^+=p^s A$ for $s>k$. These statements give
+\eqref{eq:height}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:alex}]
+Take $k>h(A,I)$. Lemmas~\ref{lem:geometry} and~\ref{lem:embed}(ii)
+give the fixed Floer element and the fixed kernel. By
+Proposition~\ref{prop:height}, $\delta(D_k)=k-h(I,I)$.
+These numbers are positive and pairwise distinct.
+Lemma~\ref{lem:inv} separates the disks and excludes every
+homotopy-ribbon representative, since a surjection of groups
+induces a surjection of their Alexander modules. The critical
+points are those of Figure~\ref{fig:movie}.
+\end{proof}
+
+In fact the construction realizes every integer larger than
+$\delta(D)$ without changing either $N_D$ or $t_D$. Thus on any
+nonempty set of smooth disks for a fixed such $K$ specified by the
+two equalities $N_D=N$ and $t_D=\xi$, the set of values of $\delta$
+is exactly $\{a,a+1,\ldots\}$, where $a$ is its minimum.
+
+\begin{ex}[A cyclic module]\label{ex:cyclic}
+For the product disk of the trefoil, write $p=t^2-t+1$. Substitution
+of $\nu=u\mu$ in the braid relation gives $u_1=u_0u_2$ and all
+its translates in the exponent kernel. Hence $A=I=\Lau/(p)$
+with generator $y=[u]$. In \eqref{eq:mod} the element $(1-t)y$
+also generates $I$, so
+\[
+ A^+\cong\Lau/(p^{k+1}),\qquad I=p^k A^+,\qquad \delta(D_k)=k .
+\]
+Order alone would not distinguish this situation from adjoining a
+separate summand of order $p^k$. In the latter case the original
+generator still has height zero.
+
+At $k=1$ we have $f_1=t$ and $w(1)=z_1u$, the word in
+Proposition~A. In particular that disk has height difference one.
+For $E$ in Proposition~\ref{prop:s4}, $\delta(E)=0$ and all the
+corresponding $\mathfrak S_3$ maps extend.
+
+\smallskip\noindent\emph{Checking the direction.}
+Keep $x=w\mu w^{-1}$ but replace only $w=z_1u$ by $w^{-1}$.
+The computation in Proposition~A now gives
+$a\equiv 2(a-1)\pmod 3$, solved by $a=2$. All nonabelian trefoil
+maps to $\mathfrak S_3$ are conjugate to that one, and for abelian
+images $x=\mu$ works. The number of obstructed maps drops from six
+to zero. This change differs from reversing the entire attaching loop.
+
+\smallskip\noindent\emph{Comparison with Dix.}
+The relation in Proposition~A can be written in the form used in
+\cite[\S3.2, immediately before Example~3.2.2]{Dix}.
+Indeed $w=\mu x\mu^{-2}\nu\mu^{-1}$. Set
+$c=\mu^{-1}\nu^{-1}\mu^2$ and $X=cxc^{-1}$. The braid relation
+gives $c\mu c^{-1}=\nu$, and $c\mu^{-2}\nu\mu^{-1}=\mu^{-2}$.
+Thus $cw=\nu X\mu^{-2}$ and the relation becomes
+\[
+ X=(\nu X)\mu(\nu X)^{-1}.
+\]
+Dix adds two generators with $a=h_2h_1h_2^{-1}$ and
+$b=h_1^{-1}h_2h_1$ over the trefoil group. Set
+$(a,b,h_2)=(\nu,\mu,X)$ and eliminate $h_1=X^{-1}\nu X$.
+The second relation is equivalent to $X=h_1\mu h_1^{-1}$.
+Conjugating by $X$ gives the displayed equation. Conversely set
+$x=c^{-1}h_2c$ and recover $h_1$ by the first relation.
+These changes fix the identified old group. They identify the relative
+presentations without implying an isotopy of concordances.
+Dix studies extension into $\mathrm{SL}_2(\mathbb C)$.
+Proposition~A uses the finite target $\mathfrak S_3$
+to distinguish disks even after independent local knotting.
+
+\smallskip\noindent\emph{A direct numerical check.}
+The supplementary script \texttt{check\_revision.py} tests these
+substitutions on all triples $(M,N,x)$ in each of
+$\mathfrak S_3,\mathfrak S_4,\mathfrak A_5$ with $MNM=NMN$.
+In all $23\,976$ cases the original relation holds exactly when both
+relations after substitution hold. The calculation uses
+the first word $z_1u$ in all three targets. Section~\ref{sec:scope}
+uses a different word for each target.
+\end{ex}
+
+\clearpage
+
+\section{Prescribing extensions to a finite simple group}\label{sec:finite}
+We now keep the integral Alexander map fixed. The freedom to choose a
+word in Lemma~\ref{lem:embed}(i) lets us exclude selected representations
+without changing the group kernel. The restriction to a nonabelian
+simple target permits independent choices for inequivalent epimorphisms.
+
+\begin{lem}[Simultaneous evaluation]\label{lem:interpolate}
+Let $S$ be a finite nonabelian simple group. Let
+$\phi_1,\ldots,\phi_m\colon P_0\onto S$ have pairwise distinct kernels
+and let $\psi_j\colon P_0\to F_j$ be any finite list of maps with
+$\phi_i(\ker\psi_j)=S$ for every $i,j$. For every $a\ge0$ and every
+$(c_1,\ldots,c_m)\in S^m$ there is a single word
+\[
+ W\in P_0^{(a)}\cap\bigcap_j\ker\psi_j
+ \quad\text{with}\quad \phi_i(W)=c_i\quad(1\le i\le m).
+\]
+\end{lem}
+\begin{proof}
+Fix $i$. For $\ell\ne i$ the image $\phi_i(\ker\phi_\ell)$ is
+normal and nontrivial, since inclusion of the two kernels would force
+equality by their common index. It is therefore $S$. If two normal
+subgroups $A_1,A_2$ map onto $S$ under $\phi_i$, their intersection
+does too, because it contains $[A_1,A_2]$ and $[S,S]=S$. Induction
+shows that the intersection $L_i$ of all the $\ker\psi_j$ and all
+$\ker\phi_\ell$ for $\ell\ne i$ maps onto $S$ under $\phi_i$.
+The empty intersection means $P_0$. Perfectness gives
+$\phi_i(L_i^{(a)})=S$. Choose a lift of $c_i$ there and multiply the
+lifts for all $i$.
+\end{proof}
+
+The unrestricted one-variable interpolation of functions on finite
+nonabelian simple groups by words with constants is classical
+\cite{MR}. The simultaneous form above includes vanishing constraints
+and a derived subgroup condition. Both matter for the application.
+
+\begin{thm}\label{thm:prescribe}
+Let $D$ be a smooth homotopy-ribbon disk, put $G=G_D$, and let $S$ be
+a finite nonabelian simple quotient of $G$. Choose any
+$\Aut(S)$-invariant subset $\E\subseteq\Epi(G,S)$, where automorphisms
+act by postcomposition. For each $d\ge2$ there is a smooth disk $E$
+obtained as in Lemma~\ref{lem:geometry} with $N_E=N_D$, $t_E=t_D$
+and an injection $j\colon G\into G_E$ inducing an isomorphism modulo
+the $d$th derived subgroups. It has the following extension behavior.
+\begin{enumerate}
+\item For $q\colon G\to S$, the boundary map $q i_D$ extends over
+$G_E$ if and only if $q\notin\E$.
+\item For every finite group $F$ with $|F|<|S|$, restriction along
+$j$ is a bijection $\Hom(G_E,F)\to\Hom(G,F)$.
+\end{enumerate}
+In particular $e_S(E)=|\E|$ and, if $\E\ne\varnothing$,
+$\omega(E)=|S|$.
+\end{thm}
+
+\begin{proof}
+Set $H=G'$ and introduce an auxiliary variable $Y$. We will take
+$P_0=H*\langle Y\rangle$ and use $w=W(z_1)$, with $Y$ replaced by
+$z_1=\mu(x\mu^{-1})\mu^{-1}$. Since $i_D$ is onto, each coefficient
+of $W$ in $H$ lifts to $G_K'$. Fix such lifts for the band. The
+following steps specify one word before choosing any extension.
+
+\smallskip\noindent
+\emph{The evaluations to be changed.}
+For a homomorphism $q\colon G\to F$ and $y\in F$ let
+$\phi_{q,y}\colon P_0\to F$ agree with $q$ on $H$ and send $Y$ to $y$.
+Choose one $q_i$ in each orbit of $\E$. Set
+$\phi_i=\phi_{q_i,1}$. Each maps onto $S$, since $q_i(H)=S'=S$.
+Their kernels are distinct. Indeed equality would give an
+automorphism $\alpha$ with $q_\ell|_H=\alpha q_i|_H$.
+Conjugation by $q_\ell(\mu)$ and by $\alpha(q_i(\mu))$ then agrees
+on $S$ because $H$ is normal. Since $S$ has trivial center, the two elements coincide. Since $G=H\rtimes\langle\mu\rangle$, the maps
+belong to the same orbit.
+
+\smallskip\noindent
+\emph{The evaluations to be kept trivial.}
+List all $\phi_{q,y}$ for $|F|<|S|$, taking one representative per
+isomorphism type of group. Also list those for $F=S$ except when
+$q\in\E$ and $y=1$. These lists are finite since $G$ is finitely
+generated, even though $H$ need not be. For every listed map $\psi$
+the image $\phi_i(\ker\psi)$ is normal in $S$. If trivial, $\phi_i$
+would factor through $\im\psi$. Orders force $F=S$, $\psi$ onto
+and the factorization an automorphism. Then $y=1$ and $\psi|_H$
+would be onto. The centralizer argument just given would place
+$q$ in the orbit of $q_i$, contrary to its inclusion on the list.
+
+\smallskip\noindent
+\emph{The band equation.}
+The meridian normally generates $G$, since it normally generates
+$G_K$ and $i_D$ is onto. Thus each $q_i(\mu)$ is nontrivial.
+Choose $c_i\in S$ not commuting with $q_i(\mu)$.
+Lemma~\ref{lem:interpolate} with $a=d-1$ gives $W$ realizing these
+values and trivial at all listed evaluations. If $\E$ is empty use
+$W=1$. Substitution into $P$ sends $P_0^{(d-1)}$ into $P^{(d-1)}$.
+Lemmas~\ref{lem:geometry}, \ref{lem:embed}(i) and~\ref{lem:solv}
+give the asserted group and Floer conclusions.
+
+Since $i_D$ is onto, any extension of $q i_D$ restricts to $q$ on
+the old group. Put $M=q(\mu)$ and write $X$ for the possible value
+of $x$. By \eqref{eq:pres}, extension is equivalent to
+\begin{equation}\label{eq:test}
+ y=M(XM^{-1})M^{-1},\qquad
+ X=\phi_{q,y}(W)M\phi_{q,y}(W)^{-1}.
+\end{equation}
+Here $y=1$ precisely when $X=M$. If $q=q_i$, then for $X\ne M$
+the word evaluates to $1$, forcing $X=M$. For $X=M$ it evaluates
+to $c_i$, forcing $X\ne M$. This excludes every $q_i$ and hence
+its full orbit. For every other $q\colon G\to S$ and every $q$
+into a smaller group, the word evaluates to $1$ for all $X$, so
+$X=M$ is the unique solution. Finally $N_E=N_D$ and surjectivity
+identify $\B_F(E)$ with $\Hom(G,F)$, giving the counts.
+\end{proof}
+
+\begin{lem}\label{lem:simple}
+The group of every nontrivial knot $J\subset S^3$ has finite
+nonabelian simple quotients of unbounded order.
+\end{lem}
+\begin{proof}
+Fix a positive integer $B$ and set $m=B!$. Let $Y$ be $1/m$ surgery
+on $J$, with filling relation $\mu\lambda^m=1$ for the preferred
+longitude $\lambda$. Then $Y$ is an integral homology sphere.
+By Kronheimer and Mrowka \cite[Theorem 1]{KM}, $\pi_1(Y)$ admits a
+representation in $\mathrm{SU}(2)$ with noncyclic image. This
+finitely generated linear image is residually finite by Mal'cev's
+theorem \cite{Nica}. Take a nontrivial finite quotient of it. The
+quotient is perfect since $\pi_1(Y)$ is perfect. Modding out by a
+maximal proper normal subgroup yields a nonabelian finite simple
+quotient $S$ of $\pi_1(Y)$ and hence of $G_J$.
+If $|S|\le B$ then $\lambda^m$ dies in $S$ by Lagrange's theorem.
+The filling relation kills $\mu$ as well. Normal generation gives a
+contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:prod}]
+The product disk has $G_{D_0}\cong G_J$ and surjective boundary
+map. Choose finite simple quotients $S_n$ of strictly increasing
+orders, all larger than any given $B$, by Lemma~\ref{lem:simple}.
+Apply Theorem~\ref{thm:prescribe} separately to $D_0$ for each $S_n$,
+with $\E=\Epi(G_J,S_n)$. The resulting disks have
+$\omega(E_n)=|S_n|$. Lemma~\ref{lem:lk} now gives both pairwise
+separation and exclusion of every homotopy-ribbon representative.
+The movie adds one maximum to a ribbon disk, and zero maxima would
+give a ribbon disk.
+
+If $\Delta_J=1$, the integral Alexander module of $J$ vanishes,
+since a square Seifert presentation has unit determinant. Thus
+$G_J'=G_J''$. Applying the construction with $d=2$ gives
+$G_{E_n}'=G_{E_n}''$ as well. For both groups the derived series
+is constant from the first term on, and the same maps give all
+the claimed isomorphisms.
+\end{proof}
+
+\clearpage
+\section{A square knot disk first detected at order sixty}\label{sec:a5}
+We give an explicit version of the word in Theorem~\ref{thm:prescribe}
+for the square knot. This also illustrates how large derived quotients
+can agree while a finite simple group separates the disks.
+
+\begin{prop}\label{prop:a5}
+There is a disk $E_{60}$ for the square knot with the kernel and
+marked Floer element of $D_0$, with $\omega(E_{60})=60$ and
+$e_{\mathfrak A_5}(E_{60})=120$. The map $j$ induces an isomorphism
+modulo the seventh derived subgroups.
+\end{prop}
+\begin{proof}
+Set $S=\mathfrak A_5$. In the trefoil group use
+$a=\mu\nu\mu$ and $b=\mu\nu$. The braid relation gives the
+presentation $\langle a,b\mid a^2=b^3\rangle$ with
+$\mu=b^{-1}a$ and $\nu=a^{-1}b^2$. In any epimorphism to $S$
+the central element $a^2=b^3$ dies. Thus $a$ must map to a
+double transposition and $b$ to a $3$-cycle. For transitivity
+the cycle must meet the fixed point and one letter of each
+transposed pair. This suffices, since the generated subgroup
+is then transitive and has order divisible by $2,3,5$. There
+is no index-two subgroup in the simple group $S$.
+We get $15\cdot 2\cdot 2\cdot 2=120$ epimorphisms, all conjugate
+under $\mathfrak S_5$ by relabeling the five letters. Use the
+representative $q$ given by
+\[
+ q(a)=(12)(34),\qquad q(b)=(135),\qquad M=q(\mu).
+\]
+
+Take $P_0=G_{D_0}'*\langle Y\rangle$. For each $s\in S$ choose a
+lift $\wt s\in G_{D_0}'$, possible by perfectness. Start with $64$
+words, namely $Y\wt s^{-1}$ for the $59$ nonidentity elements and
+five copies of $\wt M$. Each has nontrivial evaluation at $Y=1$
+under $q$. Pair the words and replace each pair $A,B$ by
+\[
+ [A,\wt g B\wt g^{-1}]
+\]
+with $g\in S$ chosen to keep this evaluation nontrivial.
+Such a $g$ exists because the conjugates of any nonidentity
+element generate $S$ and its center is trivial. Repeat for six
+rounds. The resulting word lies in $P_0^{(6)}$. Conjugate it by a
+lift of a suitable constant so its value at $1$ does not commute
+with $M$. Call the final word $W$. For every $y\ne1$ a leaf
+evaluates to $1$ at $Y=y$, and every commutator up to the root
+then evaluates to $1$.
+
+Use $E_{60}=D_0(W(z_1))$. The two cases of \eqref{eq:test}
+exclude $q$ and hence its whole orbit. Lemmas~\ref{lem:geometry},
+\ref{lem:embed}(i) and \ref{lem:solv} give the kernel, Floer
+and derived quotient assertions. Every group of order less than
+$60$ is solvable of derived length at most five, as recalled below.
+For a map into any such group the word is trivial for all $Y$, so
+the unique extension uses $X=M$ with $M$ now denoting the given meridian
+image. A map to a proper subgroup of $S$ extends for the same
+reason. This proves both counts.
+\end{proof}
+
+For completeness, a nonabelian simple group of order below $60$
+cannot exist. If its largest prime divisor $p$ is at least $11$,
+a Sylow $p$-subgroup is normal. For $p=7$ the only remaining
+possibility has order $56$ with eight Sylow $7$-subgroups.
+Their $48$ nonidentity elements leave room for just one Sylow
+$2$-subgroup. For $p=5$ the only possibility is order $30$
+with six Sylow $5$-subgroups. Ten Sylow $3$-subgroups would
+give too many elements. For $p=3$ the number of Sylow
+$3$-subgroups must be $4$ or $16$ in the absence of normality.
+The former yields an embedding in the solvable group
+$\mathfrak S_4$, and the latter forces order $48$ and an embedding
+in $\mathfrak S_3$ via the three Sylow $2$-subgroups.
+Prime-power orders are excluded by the center theorem.
+Composition factors now give solvability, and six strict derived
+steps require order at least $2^6$.
+\paragraph{Reproducibility.}
+The supplementary program chooses positive words in $u,v$ by
+breadth-first search. It stores those words, including the conjugators,
+and holds them fixed as the representation varies. It tests the $360$
+trefoil homomorphisms to $\mathfrak A_5$ at all $60$ values of $X$.
+Of the $21\,600$ assignments, $240$ solve the equation, one for each
+nonsurjective map. Proposition~\ref{prop:a5} does not depend on this
+enumeration.
+
+\section{Comparison and scope}\label{sec:scope}
+The three examples for the square knot can be distinguished by the
+least order of a detecting group. They share their boundary kernel
+and Floer element with the product disk. Here $D_1$ denotes the
+case $k=1$ in Example~\ref{ex:cyclic}. A dash indicates that there
+is no detecting group.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}lcccrrr@{}}
+\toprule
+Disk & $\delta$ & $\omega$ & Target $F$ & $|\B_F|$ & $|\X_F|$ & $e_F$\\
+\midrule
+$D_0$ & 0 & $\infty$ & --- & --- & --- & ---\\
+$D_1=D_0(z_1u)$ & 1 & 6 & $\mathfrak S_3$ & 12 & 6 & 6\\
+$E=D_0([z_1,u][u,v])$ & 0 & 24 & $\mathfrak S_4$ & 96 & 72 & 24\\
+$E_{60}$ & 0 & 60 & $\mathfrak A_5$ & 360 & 240 & 120\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+To justify minimality for $D_1$, every group of order below six is
+abelian and abelian maps extend by setting $x=\mu$. The two trefoil
+generators in a nonabelian image in $\mathfrak S_3$ must be distinct
+transpositions. All six ordered pairs are conjugate, so
+the calculation in Proposition~A excludes all six.
+
+For $E$, every map with metabelian image extends and
+Proposition~\ref{prop:s4} supplies the upper bound. Here is a short
+check that all groups of order below $24$ are metabelian. For a
+nonabelian $p$-group of this size the abelianization is noncyclic,
+since every maximal subgroup of a finite $p$-group is normal of
+index $p$. Indeed a lift of a generator of a cyclic abelianization
+could lie in no maximal subgroup. Consequently the commutator
+subgroup has order at most four. At order $pq$ for distinct primes
+the larger Sylow subgroup is normal. At orders $18$ and $20$ there
+is a normal subgroup of order $9$ and $5$, respectively, with abelian
+quotient. At order $12$ either a subgroup of order $3$ is normal or
+the four Sylow $3$-subgroups leave a unique subgroup of order $4$.
+Each case has an abelian normal subgroup and abelian quotient.
+These exhaust the possibilities.
+
+\paragraph{Reading the counts.}
+Since $i_0$ is onto and all four kernels agree, $\B_F$ is in
+bijection with the trefoil homomorphisms to $F$. The last three
+columns count actual maps before quotienting by conjugacy.
+The script \texttt{verify.py} tries every $X$ for each old map.
+It checks $12\cdot6$ assignments for the first example,
+$96\cdot24$ for the second and $360\cdot60$ for the third.
+A boundary map contributes once to $|\X_F|$ if at least one value
+of $X$ works. The proof of minimality uses group structure in
+addition to these enumerations.
+
+A positive $\delta$ excludes a representative with surjective
+rational Alexander map. The last two rows show how much information
+can remain when the whole integral map agrees. For nontrivial $J$, no fixed list of finitely many finite groups
+distinguishes the product disk from all disks with its kernel by testing
+which boundary maps extend. Apply Theorem~\ref{thm:prod} and the
+observation following it with $B$ exceeding the orders on the list.
+
+\clearpage
+
+\subsection{From positive height difference to a finite obstruction}
+\label{sec:hall}
+We give a separate argument for the link between the two tests.
+None of the preceding results uses it. Appendix~\hyperref[app:v9]{T}
+gives the scope of a Lean proof by finite affine quotients.
+
+\begin{separateprop}
+Let $D$ be a smooth slice disk. If $e_F(D)=0$ for every finite
+metabelian group $F$ \textup{(}that is, $F'$ abelian\textup{)}, then $\I_D$ is a direct summand of $\A_D$
+over $\Lau$. In particular,
+\[
+ \delta(D)>0\ \Longrightarrow\
+ \text{some finite metabelian }F\text{ has }e_F(D)>0
+ \ \Longrightarrow\ \omega(D)<\infty .
+\]
+\end{separateprop}
+
+\begin{proof}
+Put $G=G_D$, $U=i_D(G_K)$, $R=\Z[t,t^{-1}]$,
+$A=G'/G''$ and $I=\im(U'\to A)$, where $t$ acts by conjugation
+by $\mu$. The composite $G_K\xrightarrow{\pi} U\hookrightarrow G$ induces an isomorphism
+on abelianizations. Its first factor is onto, so both induced maps
+are isomorphisms. Hence $U=U'\rtimes\langle\mu\rangle$.
+The image of $G_K'$ in $U$ is $U'$. Consequently
+$I\otimes\Q=\I_D$ inside $A\otimes\Q=\A_D$.
+
+Suppose the indicated tests all vanish. For every $f\in R$ we claim
+\begin{equation}\label{eq:pure}
+ I\cap fA=fI.
+\end{equation}
+The inclusion from right to left is immediate. If
+$a\in(I\cap fA)\setminus fI$, set $C=I/fI$. There is an epimorphism
+\[
+ \eta\colon U\longrightarrow C\rtimes\Z,\qquad
+ u\mu^n\longmapsto ([u]+fI,n)\qquad(u\in U'),
+\]
+where $[u]$ is the image in $A$. Conjugation by $\mu$ induces the
+given $t$-action, so this is a homomorphism. The target is finitely
+generated as a quotient of $G_K$. It is metabelian and therefore
+residually finite by Hall's theorem \cite{Hall}, also stated in
+\cite[Theorem~5.1]{LL}. Take a finite quotient
+$q\colon C\rtimes\Z\onto F$ in which $q(a+fI,0)\ne1$.
+
+The group $F$ is metabelian. The map $q\eta\pi$ kills $N_D$,
+so $e_F(D)=0$ gives an extension $\rho\colon G\to F$ with
+$\rho|_U=q\eta$. The quotient $F/q(C)$ is cyclic, hence
+$F'\subseteq q(C)$. Conjugation by $\rho(\mu)=q(0,1)$ gives the
+$t$-action on $q(C)$, which is killed by $f$. The induced
+$R$-linear map $A\to F'$ therefore kills $fA$. But $a$ is represented
+by some $u\in U'$ with $\rho(u)=q(a+fI,0)\ne1$, a contradiction.
+
+Localizing at the nonzero integers preserves intersections. Clearing
+denominators in $f$ gives \eqref{eq:pure} over $\Lau$ for every
+$f\in\Lau$. By Lemma~\ref{lem:half} the quotient $\A_D/\I_D$ is a
+finite direct sum of cyclic torsion modules over this principal ideal
+domain. Lift a generator of each summand $\Lau/(f)$ to $v\in\A_D$.
+Then $fv\in\I_D\cap f\A_D=f\I_D$. Choose $i\in\I_D$ with $fi=fv$.
+Sending the generator to $v-i$ gives a section on that summand.
+Together the sections split the quotient map. Projecting back to
+$\I_D$ takes any equation $p^k x=y$ with $y\in\I_D$ to
+one with the same right-hand side inside $\I_D$. Thus
+$h(\A_D,\I_D)=h(\I_D,\I_D)$ and $\delta(D)=0$.
+\end{proof}
+
+Proposition~\ref{prop:s4} shows that $\omega(D)<\infty$ need not
+imply $\delta(D)>0$. Its detecting group $\mathfrak S_4$ is not
+metabelian.
+
+\smallskip\noindent\textbf{Question.}
+Suppose a smooth disk $D$ has the same boundary kernel as a
+homotopy-ribbon disk. If $\omega(D)=\infty$, must $D$ be
+topologically LK-equivalent to some homotopy-ribbon disk?
+
+\smallskip
+The supplementary proposition gives a necessary splitting condition
+on the rational boundary image of such a disk. The family in
+Theorem~\ref{thm:prod} has unbounded \emph{finite} values of
+$\omega$. Neither argument resolves the geometric question.
+
+\clearpage\phantomsection\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{Con}
+\setlength{\itemsep}{4pt}
+\bibitem[Ag]{Ag} I.~Agol,
+\refdoi{10.1090/cams/15}{Ribbon concordance of knots is a partial ordering},
+\emph{Commun. Amer. Math. Soc.} \textbf{2} (2022), 374--379.
+\arx{2201.03626}.
+
+\bibitem[Con]{Con} A.~Conway,
+\refdoi{10.2140/agt.2024.24.4575}{Homotopy ribbon discs with a fixed group},
+\emph{Algebr. Geom. Topol.} \textbf{24} (2024), 4575--4587.
+\arx{2201.04465}.
+
+\bibitem[Dix]{Dix} J.~P.~Dix,
+\href{https://escholarship.org/content/qt27j2v475/qt27j2v475.pdf}{\emph{Ribbon Concordances and Representation Varieties}},
+Ph.D. dissertation, University of California, Berkeley, 2024.
+
+\bibitem[FT]{FT} S.~Friedl and P.~Teichner,
+\href{https://msp.org/gt/2005/9-4/gt-v9-n4-p09-s.pdf}{New topologically slice knots},
+\emph{Geom. Topol.} \textbf{9} (2005), 2129--2158.
+
+\bibitem[FTc]{FTc}
+\href{https://friedl.app.uni-regensburg.de/papers/topslice_second_correction.pdf}{Clarification to \textit{New topologically slice knots}},
+13 December 2007, Lemma~1 and the correction following its proof.
+
+\bibitem[GR]{GR} M.~Gerstenhaber and O.~S.~Rothaus,
+\refdoi{10.1073/pnas.48.9.1531}{The solution of sets of equations in groups},
+\emph{Proc. Natl. Acad. Sci. USA} \textbf{48} (1962), 1531--1533.
+
+\bibitem[Hal]{Hall} P.~Hall,
+\refdoi{10.1112/plms/s3-9.4.595}{On the finiteness of certain soluble groups},
+\emph{Proc. London Math. Soc.} (3) \textbf{9} (1959), 595--622.
+
+\bibitem[JZ]{JZ} A.~Juh\'asz and I.~Zemke,
+\refdoi{10.1007/s00029-019-0531-6}{Distinguishing slice disks using knot Floer homology},
+\emph{Selecta Math. (N.S.)} \textbf{26} (2020), Paper No.~5.
+\arx{1804.09589}.
+
+\bibitem[JZc]{JZc} A.~Juh\'asz and I.~Zemke,
+\refdoi{10.2140/gt.2020.24.179}{Contact handles, duality, and sutured Floer homology},
+\emph{Geom. Topol.} \textbf{24} (2020), 179--307.
+\arx{1803.04401v2}.
+
+\bibitem[KM]{KM} P.~B.~Kronheimer and T.~S.~Mrowka,
+Dehn surgery, the fundamental group and $\mathrm{SU}(2)$,
+\emph{Math. Res. Lett.} \textbf{11} (2004), 741--754.
+\arx{math/0312322}.
+
+\bibitem[LL]{LL} A.~Levit and A.~Lubotzky,
+\refdoi{10.1017/etds.2021.9}{Infinitely presented permutation stable groups and invariant random subgroups of metabelian groups},
+\emph{Ergodic Theory Dynam. Systems} \textbf{42} (2022), 2028--2063.
+
+\bibitem[MR]{MR} W.~D.~Maurer and J.~L.~Rhodes,
+\refdoi{10.1090/S0002-9939-1965-0175971-0}{A property of finite simple non-abelian groups},
+\emph{Proc. Amer. Math. Soc.} \textbf{16} (1965), 552--554.
+
+\bibitem[MM]{MM} J.~Meier and A.~N.~Miller,
+Slice disks modulo local knotting, \arx{2503.09870v1} (2025).
+
+\bibitem[MP]{MP} A.~N.~Miller and M.~Powell,
+\refdoi{10.4171/LEM/65-3/4-4}{Stabilization distance between surfaces},
+\emph{Enseign. Math.} \textbf{65} (2019), 397--440.
+\arx{1908.06701}.
+
+\bibitem[Nic]{Nica} B.~Nica, Linear groups---Malcev's theorem and
+Selberg's lemma, \arx{1306.2385} (2013).
+
+\bibitem[PP]{PP} J.~Park and M.~Powell,
+\refdoi{10.1007/s11856-022-2338-y}{A ribbon obstruction and derivatives of knots},
+\emph{Israel J. Math.} \textbf{250} (2022), 265--305.
+\arx{1802.00582}.
+
+\bibitem[Z]{Z} I.~Zemke,
+\refdoi{10.4007/annals.2019.190.3.5}{Knot Floer homology obstructs ribbon concordance},
+\emph{Ann. of Math. (2)} \textbf{190} (2019), 931--947.
+\arx{1902.04050v1}.
+\end{thebibliography}
+\clearpage
+\appendix
+\phantomsection\label{app:verification}
+\pdfbookmark[1]{Lean verification and remaining inputs}{leanproofs}
+\section*{Lean verification and remaining inputs}
+\noindent\textcolor{accent}{\small\bfseries FORMAL SUPPLEMENT\quad CODE 9.0.0\quad 14 DECEMBER 2026}
+\par\medskip
+\noindent
+Appendices A--L compute marked group maps and their coordinate
+models. M--S construct disks in the closed ball for collared
+coordinate inputs and identify their actual boundary maps.
+Theorems~\ref{thm:alex} and~\ref{thm:prod} in full still use
+arguments outside the formalization. Names in A--C are
+relative to the \texttt{BK} namespace. The accompanying file
+\texttt{verification.txt} records the elaborated statements.
+
+\phantomsection\pdfbookmark[1]{A. The marked relation}{verifa}
+\subsection*{A. From a pair of open covers to the marked relation}
+Let $i\colon B\to Y$ and $k\colon B\to R$ be continuous. Form the cap
+$C=R\cup_B Y$. Given $b\colon L\to R$, attach the reflected copy of
+$R$ along $L$ to get $X=C\cup_L R$. Write $i_*$ for the marked map
+from $\pi_1B$ to $G=\pi_1Y$. For $r\in G*\langle x\rangle$ put
+$Q_r=(G*\langle x\rangle)/\nn r$, with old map $j_r\colon G\to Q_r$.
+The theorem \texttt{Geo.Grid.general\_cover} constructs an isomorphism
+\[
+             e\colon Q_r \longrightarrow \pi_1X,
+             \qquad e\,j_r i_*=(B\xrightarrow{k}R\longrightarrow X)_* .
+\]
+Here $e$ is part of the conclusion. The required input
+\texttt{Geo.Grid.Geometry} includes the following data.
+\begin{enumerate}
+\item A birth cover with a collar of the old space, a simply connected
+second patch and two contractible feet. A chosen crossing gives the
+new generator. A second cover with a simply connected patch and
+a belt records the saddle. One needs a free homotopy in the old patch
+identifying its attaching loop with the evaluation of $r$.
+\item The forward composite agrees with the inclusion of $Y$ in the
+cap. Reverse steps supply surjectivity from the middle. A path
+and a joint open cover with collars of the two halves specify the
+comparison at the seam.
+\end{enumerate}
+For the birth, extension of a representation establishes existence.
+Uniqueness follows by following closed paths through the two feet
+(\texttt{Step.determines}). The saddle then gives the exact normal
+closure. On the double the fold gives injectivity, and the connected
+overlap argument in \texttt{Joint.bijective} gives surjectivity.
+The proof allows non-surjective $i_*$.
+
+\paragraph{Geometric input still required.}
+M--Q identify the disk and the boundary inclusion in a ball.
+Comparisons with oriented tubular exteriors and general geometric
+local knotting still require proofs. The project proves no Floer
+identity.
+
+\clearpage
+\phantomsection\pdfbookmark[1]{B. Rational modules}{verifb}
+\section*{B. The rational family and its algebraic inputs}
+\noindent
+Fix a meridian $m$ normally generating $G$ and an exponent map
+$\epsilon\colon G\to\Z$ with $\epsilon(m)=1$. Use the actual
+Laurent ring $\Lau=\Q[t,t^{-1}]$. A convenient presentation of the
+rational Alexander module uses symbols $[g]$ subject to
+\[
+               [gh]=[g]+t^{\epsilon(g)}[h],\qquad [m]=0.
+\]
+In \texttt{Aff.represents} the quotient by these relations is universal
+for normalized representations to $D\rtimes\Lau^\times$ with
+$m\mapsto(0,t)$, for every $\Lau$-module $D$.
+Restriction to $\ker\epsilon$ has the universal property of additive
+maps intertwining the deck action. Conversely send $g$ to the value
+on $gm^{-\epsilon(g)}$. This is \texttt{Aff.kernel\_universal}.
+
+\paragraph{Inputs and output of \texttt{Rational.theorem\_1\_1}.}
+A homomorphism $i\colon B\to G$ carries a normally generating
+meridian to $m$. The marked linear map $I\colon V\to A$ commutes
+with the two universal representations. Assume $A$ is finitely
+generated torsion, $I\ne0$, and the image of $I$ is killed by an
+integral polynomial $D$ with $D(1)=\pm1$. There is no surjectivity
+hypothesis on $i$. The theorem produces the prime, a word coefficient
+from $B'$, and an ordered attachment for every $k$ above the initial
+height $h$. It proves equality of kernels, the new levels $(k,l)$
+where $l$ is the original intrinsic height, pairwise separation under
+\texttt{StableIso}, and exclusion of every epimorphism under that
+relation. The stabilization groups on the two sides can differ.
+
+\paragraph{Checks along the proof.}
+Finite generation and surjectivity of $t-1$ imply torsion by
+Nakayama's lemma and evaluation at $1$ (\texttt{Rational.torsion}).
+Given the five-term sequence of Lemma~\ref{lem:half} with the
+two dimension comparisons, \texttt{Rational.half\_input} proves the
+dimension formula and nonvanishing for positive boundary dimension.
+\texttt{Rational.choose} combines localization, integral factorization
+and clearing denominators. \texttt{Aff.attach} proves the presentation
+in Proposition~\ref{prop:height} by a universal property. In
+Example~\ref{ex:cyclic}, \texttt{Rational.cyclic} constructs both
+directions of the cyclic isomorphism and identifies the old image.
+\texttt{Rational.marked\_first} connects $k=1$ to the literal word in
+the permutation computation.
+
+\paragraph{Remaining homological inputs.}
+One still needs the manifold and infinite cyclic cover arguments
+giving finite generation, the action of $t-1$, the exact sequence,
+duality, the polynomial annihilator and its breadth. The concrete
+ribbon disks and Seifert data in Corollary~\ref{cor:61} are outside
+the checked development.
+
+\clearpage
+\phantomsection\pdfbookmark[1]{C. Finite representations}{verifc}
+\section*{C. Finite representations and verification scope}
+\noindent
+For a finitely generated target group $G$ of a surjective boundary
+map $i\colon B\to G$, with meridian as above,
+\texttt{Prescribe.theorem\_5\_2} gives the prescription in
+Theorem~\ref{thm:prescribe} at the level of the attached group.
+It proves the count, the least detecting order for a nonempty
+selection, the derived quotient isomorphism and its compatibility
+with the integral Alexander map. This last map uses the commutator
+subgroup of $G/G''$ with meridian conjugation.
+\texttt{Geo.Grid.boundary\_word} lifts the coefficients.
+\texttt{Geo.Grid.covered\_prescription} passes the extension test,
+count, least order and kernel to a compatible covered space.
+
+\paragraph{The infinite family.}
+\texttt{Prescribe.theorem\_1\_3} takes unbounded finite nonabelian
+simple quotients as input. For Lemma~\ref{lem:simple},
+\texttt{Filling.linear\_fillings} reduces this to nontrivial
+two-dimensional matrix representations killing $\mu\lambda^{B!}$
+for each $B$. The reduction includes the needed residual finiteness
+proof. The entries of a finite monoid generating set generate a
+finite-type domain over $\Z$. A nonzero entry of a difference survives
+in a finite residue field by the Jacobson property.
+The surgery representation itself still requires the topological
+input from \cite[Theorem 1]{KM}.
+
+\paragraph{A direct check for the trefoil group.}
+In \texttt{Square.Modular.infinite} the unboundedness hypothesis
+is discharged. Put $s=B!$, $n=12s-1$ and work modulo $n$. Take
+\[
+ M=\begin{pmatrix}1&1\\0&1\end{pmatrix},\qquad
+ N=\begin{pmatrix}1&0\\-1&1\end{pmatrix},\qquad
+ \ell=(\mu\nu)^6\mu^{-12}.
+\]
+The matrices satisfy the braid relation, $(MN)^6=1$, $M^n=1$ and
+$M\ne1$. Thus $\mu\ell^s$ maps to $M^{1-12s}=1$, while $\ell$
+has exponent zero. The finite-image argument now applies directly.
+This auxiliary $\ell$ needs no identification with a longitude.
+
+\paragraph{The actual words in Sections 6 and 7.}
+For the first two words, \texttt{Small.table} gives
+$(\omega,e_F)=(6,6),(24,24)$. On the 64-leaf word,
+\texttt{Square.Tree.explicit\_result} proves the seventh derived
+quotient statement. Each node carries a value at $Y=1$ and a list
+of inputs on which it vanishes. At the root, that list exhausts
+the $59$ nonidentity elements. The remaining value fails to commute
+with the meridian. Relabelling gives one orbit of $120$ obstructed
+maps. Outside it, $u,v$ commute and $X=M$ works.
+
+\texttt{Small.literal\_sixty} proves $(60,120)$ for this same word.
+A noncyclic braid pair requires order divisible by six. Below $60$,
+groups of orders $6,12,18$ are metabelian. Orders $30,42$ are squarefree.
+At orders $24,36,48,54$ a Sylow subgroup of index at most four
+has solvable core and solvable coset action. This gives the required
+bound on derived length. Interpolation gives a separate existence
+proof in \texttt{Small.table}.
+
+\paragraph{Trust.}
+The Python checks supply no Lean hypotheses. The audit allows only
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+A second pass replays the safe declarations through the same kernel
+with only external imports. The conclusions retain all stated inputs.
+
+\clearpage
+\phantomsection\pdfbookmark[1]{D. Realization in product coordinates}{realization}
+\section*{D. Realization in product coordinates}
+\noindent\textcolor{accent}{\small\bfseries ADDENDUM TO LEMMA~\ref{lem:geometry}\quad RELEASE 8.0.0}
+\par\medskip
+\noindent
+We give a second calculation, complementary to Appendix A. It constructs
+the band and both elementary complements. Appendices E and F identify the two chart
+meridians with fixed loops. Names in D--L are
+relative to \texttt{BK.Geo}.
+
+\paragraph{Input and birth.}
+Let $O\subset\mathbb R^3$ be open and path connected. In coordinates
+$(u,v,z)$ assume it contains $\{u>1/2\}$ and agrees near the origin
+with the complement of the vertical axis. Put
+\[
+ P=[1,3]\times\{0\}\times[-1,1],\qquad
+ U=O\setminus P,\qquad H=O\setminus\partial P ,
+\]
+where $\partial P$ is the rectangular perimeter. The map $U\to O$
+induces an isomorphism. The two sides of the interior of $P$ give
+two components of overlap in $H$. A triangular loop through $P$
+near $(1,0,0)$ gives the free generator $x$ in
+$\pi_1H\cong\pi_1U*\langle x\rangle$.
+In $O\times[0,1]$ delete $P$ at time $1/2$ and $\partial P$ at every
+later time. Inclusion of $H$ at the top induces an isomorphism onto
+the group of this complement, with the old map identified on $\pi_1U$
+(\texttt{Split.event}, \texttt{Split.free\_trace}).
+
+\paragraph{Embedded strip.}
+With a sufficiently small gap $d$, choose an old basing path $A$
+to $(d,0,0)$ in $U$. Fix the rail to $(1-d,0,0)$ on the new side.
+Every $w\in\pi_1U*\langle x\rangle$ is represented by the rail, the
+middle of the core traversed from right to left, and $A^{-1}$.
+The strip has the form $F(t,s)=f(t)+s e_z$.
+Choose a smooth cutoff $c$ vanishing precisely off $(d,1-d)$ and
+equal to one where the norm of the lifted displacement is at least one quarter of the clearance tolerance. Use
+$p(t)=t(1-t)c(t)$ and $tp(t)$ as perturbation profiles. The two
+exceptional sets for secants and tangencies have dimension at most
+two. Equal profile pairs away from the common zero set determine $t$.
+On the zero set the core is the original line with unit tangent.
+The clearance estimate gives a positive width with only the short
+edges on the deleted set
+(\texttt{Fusion.relative\_flat}, \texttt{Fusion.realize\_flat}).
+
+\paragraph{A box around this same strip.}
+Rotate the horizontal projection of $f'$ by a quarter turn to obtain
+$n(t)$. The coordinate map
+$(t,y,s)\mapsto f(t)+y n(t)+s e_z$
+has determinant $(f'_1)^2+(f'_2)^2$ along the core.
+The inverse function theorem, compactness and injectivity of the core
+give a uniform tube. An open reparametrization yields a chart on
+$\mathbb R^3$ taking the central square to the chosen strip at a
+possibly smaller width. The chart meets the deleted set exactly in
+the two vertical lines through its ends. See \texttt{Tubular.install\_controlled}
+and \texttt{Split.Ends.controlled\_draw}.
+
+\paragraph{Regularity across the edges.}
+The compression is affine on an open cube strictly larger than the
+closed tile. The derivative of the coordinate map is invertible
+at every point over $y=0$ on the tile, including the vertical ends.
+Openness of invertibility and the inverse function theorem give an
+open set on which both chart directions are smooth.
+
+\clearpage
+\phantomsection\pdfbookmark[1]{E. The computed relator and its markings}{markings}
+\section*{E. The computed relator and its markings}
+\paragraph{The product complement.}
+In the coordinates of Appendix D, the critical level deletes the
+square $[-1,1]\times\{0\}\times[-1,1]$ from the incoming complement.
+The outgoing level restores the interiors of the short edges and
+deletes the long edges. For incoming, critical and outgoing open sets
+$H,Z,H'$ the total space is the union
+\[
+ (H\times[0,1/2))\ \cup\ (Z\times[0,1])\
+          \cup\ (H'\times(1/2,1]).
+\]
+The two time patches retract onto the end levels. Their overlap
+retracts onto $Z$. Filling a spatial slab on the outgoing side gives
+an overlap of the form
+\[
+ \{(u,v,z): |z|<1,\ (v\ne0\ \text{or}\ |u|>1)\},
+\]
+where the height restriction applies in both cases. Its fundamental
+group is generated by the loop going around both ends of the deleted
+strip. Interchanging $u,z$ treats the incoming side. The resulting
+map from $H$ onto the group of the product complement kills exactly
+the normal closure of the contour. The map from $H'$ is onto
+(\texttt{Cuff.Box.handle}).
+
+\paragraph{The checked conclusion.}
+Join birth to surgery along $H$, double along $H'$ and cap along $O$
+using any continuous $i:O\to Y$ with $Y$ path connected. Each join
+uses a double mapping cylinder. Write $B=\pi_1U$, $G=\pi_1Y$ and
+$\beta:B\to G$ for the map through $O$. Write $\widehat\beta$ for
+its extension fixing $x$. Let $X_a,M_a\in B*\langle x\rangle$
+be the two actual end loops transported along the two halves of the
+core and the fixed basing paths, and read in the split group.
+For the resulting space $T$ and attaching map $b:O\to T$,
+\texttt{Split.all\_words} gives an isomorphism
+\[
+ \pi_1 T\ \cong\
+ (G*\langle x\rangle)/
+ \nn{\widehat\beta(X_a w M_a^{-1}w^{-1})},
+ \qquad b_*=j i_* .
+\]
+Here $j$ is the natural map to the quotient. The contour is traversed
+in the inverse direction, which gives the same normal closure.
+The theorem requires no surjectivity of $i_*$.
+
+\paragraph{Order of traversal.}
+If $r$ and $l$ lead from the new and old inner vertices to the centre
+of the chart, then the path from new to old has class $r l^{-1}$.
+Thus the new based loop times the inverse old loop transported
+along this path has word $X_a w M_a^{-1} w^{-1}$. Reversing only
+the word $w$ would in general change the quotient.
+
+\paragraph{Removing the marking hypotheses.}
+For the fixed old triangle $g$ based along the chosen whisker,
+\texttt{Split.both\_ends} gives $X_a=x$ and $M_a=g$ in the split
+group, with the old factor understood. Appendix F explains the
+based comparison. Appendix G returns the word to the original
+boundary group and replaces the flat levels by quadratic graphs.
+This settles the two equations in \texttt{Split.Matches} for the
+constructed chart. Arbitrary elements of the old group need not
+be geometric meridians.
+
+\clearpage
+\phantomsection\pdfbookmark[1]{F. Two fixed meridians}{fixedmeridians}
+\section*{F. Two fixed meridians on the same band}
+\noindent\textcolor{accent}{\small\bfseries GEOMETRIC CHECK\quad\texttt{Split.both\_ends}\quad\texttt{Split.Ends.unit\_winding}}
+\par\medskip
+\noindent
+Use the normal plane $z=0$. Choose $0<d<1/4$ small enough that
+the two closed squares of half-width $d$ meet the deleted lines
+only at their respective centres. Starting at the inner vertex,
+traverse each triangle through its lower and then its upper vertex.
+\begin{center}
+\begin{tikzpicture}[x=1.04cm,y=.90cm,>=stealth,font=\small]
+\foreach \a/\b/\col in {0/-1/accent,6/1/ink}{
+  \begin{scope}[shift={(\a,0)}]
+  \draw[black!30] (-1.8,0)--(1.8,0);
+  \draw[black!30] (0,-1.22)--(0,1.22);
+  \draw[\col,very thick,->] (-\b,0)--(\b,-1);
+  \draw[\col,very thick,->] (\b,-1)--(\b,1);
+  \draw[\col,very thick,->] (\b,1)--(-\b,0);
+  \fill[white] (0,0) circle(2.5pt);\draw[\col,thick] (0,0) circle(2.5pt);
+  \fill[\col] (-\b,0) circle(1.8pt);
+  \end{scope}}
+\node[above,accent] at (-1,1) {$(-d,d)$};
+\node[below,accent] at (-1,-1) {$(-d,-d)$};
+\node[right] at (1,0) {$(d,0)$};
+\node[above,ink] at (7,1) {$(1+d,d)$};
+\node[below,ink] at (7,-1) {$(1+d,-d)$};
+\node[left] at (5,0) {$(1-d,0)$};
+\end{tikzpicture}
+\end{center}
+The old whisker $A$ ends at $(d,0)$. The rail runs from the common
+basepoint $(1+d,-d)$ to $(1-d,0)$. In local coordinates $(u,v)$
+on the left and $(1-u,v)$ on the right the paths coincide pointwise.
+Two slits in the model complement of an axis give contractible
+patches with two overlap components. The path through the left
+half-plane and the two legs through the right define its crossing.
+After a basepoint change the resulting isomorphism with $\Z$ sends
+the triangle to $1$. This chooses the orientation in the local model.
+
+\paragraph{Comparison in the chart.}
+Write $R=1-2d$ and $\epsilon=-1,+1$ for the old and new ends.
+The corresponding half-core goes from $(\epsilon R,0)$ to $(0,0)$
+in the chart. Follow it by the vertical segment to $(0,\sigma)$
+and the contour to $(2\epsilon,0)$, with $\sigma=\pm1$.
+For either sign the half-chart $\sigma v\geq 0$ minus the two
+deleted lines on its equator contracts towards $(0,\sigma,0)$.
+Thus this composite path is homotopic relative to its ends to
+\[
+ t\longmapsto \bigl(\epsilon((1-t)R+2t),\,\sigma t(1-t),\,0\bigr).
+\]
+These replacement paths stay on the straight collars. Each lies in
+its physical square and has the specified transverse sign for
+$0<t<1$. Its outer endpoint is strictly beyond the deleted line.
+
+\paragraph{Comparison in physical space.}
+Insert a constant path between the lower arc and the reversed upper
+arc. Interpolate the three pieces to the three sides of the triangle.
+On each open leg, the transverse signs agree. During the middle
+piece the whole interpolation lies on the outer side of the deleted
+line. The inner vertex stays fixed. This proves both based equalities
+without changing the word. The whisker can realize any conjugate
+of the specified peripheral element (\texttt{Split.specified}).
+
+\clearpage
+\phantomsection\pdfbookmark[1]{G. Quadratic levels and the marked map}{quadratic}
+\section*{G. Quadratic levels and the marked map}
+\noindent\textcolor{accent}{\small\bfseries PRODUCT MODEL\quad\texttt{Split.product\_model}\quad\texttt{Timing.boundary\_eq}}
+\par\medskip
+\noindent
+The time assigned to the tile can be changed while fixing both
+ends of the ambient product. In tile parameters $(u,z)\in[-1,1]^2$
+use the heights
+\[
+ h_+(u,z)=\tfrac12+(u^2+z^2)/8,\qquad
+ h_-(u,z)=\tfrac12+(-u^2+z^2)/8.
+\]
+Use the translation $(u,v,z)\mapsto(2+u,v,z)$ at birth and the
+actual surgery chart at fusion. A continuous extension $c$ of the
+respective height from the compact tile takes its values in $(0,1)$.
+At each spatial point use the map below. Replacing $c$ by $1-c$ gives its inverse.
+\[
+     t\longmapsto\frac{ct}{ct+(1-c)(1-t)}.
+\]
+It carries $1/2$ to $c$ and fixes $0,1$. Consequently the
+homeomorphisms of the two complements extend over the joins,
+reflection and cap, with the seam cylinders fixed. They intertwine
+the maps at the attaching face pointwise.
+
+\paragraph{What is smooth.}
+Over the open tile, the deleted set is precisely the graph
+$v=0$, $t=h_\pm(u,z)$. The only critical parameter is $(0,0)$.
+The Hessian there is $\operatorname{diag}(\pm1,1)/4$.
+The surgery chart and its inverse are smooth on open neighborhoods
+of the closed tile and its image (\texttt{Tubular.smooth\_tile}).
+The ambient change of time is a homeomorphism. The graphs still
+meet vertical pieces along their edges. Appendices H--K
+construct a separate rounding from the same flat events.
+
+\paragraph{Quantifier order and conclusion.}
+Put $B_0=\pi_1O$. The isomorphism $\pi_1U\to B_0$ transports the old
+triangle with its whisker to $\mu\in B_0$. First choose the gap and
+the whisker. For \emph{every} $w\in B_0*\langle x\rangle$ one can
+choose a single chart before choosing any continuous cap
+$i:O\to Y$ with path connected $Y$. Write $G=\pi_1Y$ and
+$\widehat{i_*}$ for the extension fixing $x$. The resulting space
+$T_w$ has an attaching map $b_w:O\to T_w$ and an isomorphism
+\[
+ \Phi:(G*\langle x\rangle)/\nn{x\,\widehat{i_*}(w)\,i_*(\mu)^{-1}
+           \widehat{i_*}(w)^{-1}}\ \xrightarrow{\;\cong\;}\ \pi_1T_w,
+ \qquad \Phi j i_*=(b_w)_* .
+\]
+Appendix H transfers this formula to the free face.
+
+\paragraph{Applications.}
+With the module hypotheses of Appendix B, the map of the
+quadratic model realizes every height above the initial one
+(\texttt{Split.marked\_tower}). Under the finite group hypotheses
+of Appendix C, \texttt{Split.marked\_prescription} identifies
+the obstructed representations. With unbounded simple quotients,
+\texttt{Split.marked\_family} gives strictly increasing least detecting
+orders. Geometric local knotting, duality and Floer comparisons
+still require independent arguments.
+
+
+\clearpage
+\phantomsection\pdfbookmark[1]{H. The free boundary}{freeface}
+\section*{H. Which boundary survives the cap?}
+\noindent\textcolor{accent}{\small\bfseries FREE BOUNDARY\quad\texttt{Bridge.opposite}\quad\texttt{Split.boundary\_path}}
+\par\medskip\noindent
+Write $A$ for the exterior of the forward movie, $k:O\to A$
+for its incoming map and $b:P'\to A$ for its outgoing map.
+The reflected double $J=J(b,b)$ is a double mapping cylinder,
+with maps $L,R:A\to J$. Its fold $f:J\to A$ restricts to the
+identity on both copies and is constant along each joining interval.
+Attach the cap along $Rk$. The map from the surviving face is $Lk$
+followed by the inclusion of $J$.
+
+\begin{center}
+\begin{tikzpicture}[x=1.45cm,y=1cm,font=\small]
+\fill[accent!9] (0,0) rectangle (3,.8);
+\fill[accent!9] (4,0) rectangle (7,.8);
+\fill[black!6] (3,0) rectangle (4,.8);
+\fill[black!6] (7,0) rectangle (8,.8);
+\draw[ink] (0,0) rectangle (8,.8);
+\foreach \t in {0,3,4,7,8}{\draw[ink] (\t,.8)--(\t,-.10) node[below] {$\t$};}
+\draw[accent,very thick] (0,0)--(0,.8);
+\draw[accent,very thick] (7,0)--(7,.8);
+\node[accent] at (1.5,.4) {$L(A)$};
+\node[accent] at (5.5,.4) {$R(A)$};
+\node at (3.5,.4) {$P'$};
+\node at (7.5,.4) {$O$};
+\node[above right,accent] at (0,.85) {Free face};
+\node[above left,accent] at (7,.85) {Attaching face};
+\draw[->,ink] (8,.4)--(8.7,.4);
+\node[anchor=west] at (8.7,.4) {cap};
+\end{tikzpicture}
+\end{center}
+
+\paragraph{Correction to the interpretation of Appendix G.}
+In the earlier product calculation, the definition
+\texttt{Split.finalMap} uses $Rk$. It computes the map at the
+attaching face, retained as a seam in the capped space. The two
+maps have different point sets. Passing to the free face requires a
+based comparison. We give it here.
+
+\paragraph{The comparison.}
+Choose $y\in A$. Surjectivity of $b_*$ in Appendix E implies that
+$R_*:\pi_1(A,y)\to\pi_1(J,Ry)$ is bijective
+(\texttt{Bridge.reflected}). Consequently $f_*$ at $Ry$ is injective.
+Start with any path class $p:Ry\to Ly$. Its fold is a loop at $y$.
+Prepend the $R$-image of the inverse of this loop to $p$, giving
+a class $s$ with $f(s)=1$. For every loop class $v$ at $y$,
+\[
+        f_*\bigl(s\, L_*(v)\,s^{-1}\bigr)=v=f_*R_*(v).
+\]
+Injectivity gives the equality before folding. Naturality of change
+of basepoint carries it through every continuous map out of $J$.
+Take $y=k(o)$ for the marked point $o\in O$ and apply the cap
+inclusion. This gives one path for every old loop, and hence the
+same marked presentation at the free face. The comparison uses
+surjectivity from the outgoing level of the forward movie. It puts
+no surjectivity condition on the original cap map.
+
+\paragraph{Consequence for kernels and extensions.}
+Write $\alpha,\beta$ for the maps from $\pi_1O$ at the free and
+attaching faces of the capped space, respectively. The path above
+gives an isomorphism $c$ of the two target groups with $c\alpha=\beta$.
+Thus $\ker\alpha=\ker\beta$ inside the same source group.
+For a test group $S$, an extension $q$ of a fixed map along $\beta$
+gives the extension $qc$ along $\alpha$, with inverse given by
+composition with $c^{-1}$. In particular the comparison preserves
+the individual boundary maps tested in Section~3.
+
+\clearpage
+\phantomsection\pdfbookmark[1]{I. Rounding the two events}{roundevents}
+\section*{I. Rounding the two elementary events}
+\noindent\textcolor{accent}{\small\bfseries LOCAL EQUATIONS\quad\texttt{Round.morse}\quad\texttt{Round.central\_graph}}
+\par\medskip\noindent
+Work in event coordinates $(u,v,z,t)$ with $0\le t\le1$. The
+translation of Appendix D is used at birth, and the chosen band
+chart at fusion. Set $X=u^2$, $Z=z^2$. Let $\sigma$ be the smooth
+transition $\sigma(r)=q(r)/(q(r)+q(1-r))$ with $q(r)=e^{-1/r}$
+for $r>0$ and zero otherwise. Define
+\[
+ R(r)=r\sigma(2r),\qquad U(t)=R(2-R(3-4t)),\qquad
+ P_a(r)=R\left(\frac{r-a}{1-a}\right),\quad\tfrac12\le a<1.
+\]
+Here $R$ vanishes for $r\le0$, equals $r$ for $r\ge1/2$ and
+has positive derivative for $r>0$. The nondecreasing clock $U$ is
+zero up to $1/4$, equals $4t-1$ on $[3/8,5/8]$ and is two from
+$3/4$ onwards. It takes the value one only at $1/2$.
+
+\paragraph{Smooth equations.}
+The removed trace in each event chart is given by $v=0$ and one
+of the following equations. The unchanged old strands at birth
+are treated outside this chart description.
+\begin{align*}
+ F_+&=P_a(X)+P_a(Z)+(2-U(t))(1+X+Z)-1=0,\\
+ F_-&=X-1+U(t)R(1-Z)=0 .
+\end{align*}
+At the outgoing birth level the sides are straight away from the
+four corner regions. For $Z\ge1$ the fusion equation is $X=1$.
+In particular it includes the continuations beyond the old vertices.
+
+\paragraph{Regularity and time.}
+For $F_+$ the first partial is $2u(P_a'(X)+2-U)$, with the
+analogous expression in $z$. If $U<2$, simultaneous vanishing
+forces $u=z=0$. If $U=2$, the level equation requires one of the
+two $P_a$ terms to be positive. Its argument then exceeds $a$,
+where $P_a'$ is positive, so the corresponding partial is nonzero.
+For $F_-$ the first partial is $2u$. With $u=0$ on the level we
+have $U R(1-Z)=1$, so $U>0$ and $1-Z>0$. The other partial
+$-2zU R'(1-Z)$ then vanishes only at $z=0$.
+
+In both cases $u=z=0$ forces $U=1$, hence $t=1/2$. The two time
+derivatives there are $-4$ and $4$, respectively. Thus the full
+differentials are nonzero. The vectors $(-F_t,0,F_u)$ and
+$(0,-F_t,F_z)$ lie in $\ker dF$. Time is stationary on this
+kernel precisely at the point just found. The graph germs are
+\[
+ t_+=\tfrac12+\frac{X+Z}{4(1+X+Z)},\qquad
+ t_-=\tfrac12+\frac{Z-X}{4(1-Z)} .
+\]
+Lean computes their second Fr\'echet derivatives at the origin.
+The two Hessians are $\operatorname{diag}(1,1)/2$ and
+$\operatorname{diag}(-1,1)/2$. Both are injective. Thus the
+regular equations have a minimum and a saddle, respectively.
+The computation applies to the rounded equations themselves.
+The earlier polynomial graphs of Appendix G have a different scale.
+
+\clearpage
+\phantomsection\pdfbookmark[1]{J. Comparing complements}{slides}
+\section*{J. An ambient homeomorphism for each event}
+\noindent\textcolor{accent}{\small\bfseries CHANGE OF COORDINATES\quad\texttt{Round.slide}\quad\texttt{Round.zero\_iff}}
+\par\medskip\noindent
+In the same coordinates the original flat traces are given at $v=0$
+by the zeros of
+\begin{align*}
+ D_+ &=\max\{\max(P_a(X),P_a(Z))-1,\ 1-U(t)\},\\
+ D_- &=\max\{X-1,\ \min(1-Z,2t-1)\}.
+\end{align*}
+This equality of sets includes the critical square and every edge.
+For either sign put $d=\min(1,D_\pm)$ and $g=\min(1,F_\pm)$.
+Clipping is used only to bound the support of the change.
+
+\paragraph{Orbits.}
+For $s\in\mathbb R$ fix $v$, multiply $u$ by $e^s$ and multiply $z$
+by $e^s$ at birth or $e^{-s}$ at fusion. Give time the new value
+\[
+       \frac{e^{3r}t}{e^{3r}t+1-t},
+       \qquad r=-s\ \text{at birth},\quad r=s\ \text{at fusion}.
+\]
+Call the resulting point $\varphi_s p$. Both clipped functions are
+nondecreasing along these orbits and become strictly positive after
+a zero. Also $d(p)\le0$ implies $g(\varphi_{-1}p)<0$, and $d(p)\ge0$
+implies $g(\varphi_1p)>0$. The inequalities follow from the flat
+clock intervals and $e^{-2}<1/2$.
+
+\paragraph{The slide.}
+For width $\eta>0$ write $\lambda=\max(0,1-|v|/\eta)$.
+Put $A=d(p)$, $B=g(\varphi_s p)$. Solve in $[-1,1]$ for $s$ using
+\[
+       (1-\lambda)s+\lambda\{B-A+s(|A|+|B|)\}=0 .
+\]
+The signs at the two ends give existence. At fixed $s$ the
+left side is nondecreasing in $B$ since $|s|\le1$. At fixed $B$
+its slope in $s$ is $1-\lambda+\lambda(|A|+|B|)$. Comparing two
+roots first at the smaller and then at the larger $B$ forces
+both slopes to vanish. This gives two zeros of $B$ on one orbit,
+contradicting strict crossing.
+Projection of the closed graph along a compact interval shows
+that the selected $s$ varies continuously. Exchanging $d,g$ and
+negating $s$ gives the inverse. At $v=0$ the sign bounds give
+$g(\varphi_s p)=0$ precisely when $d(p)=0$.
+
+\paragraph{Support.}
+The fusion slide extends by the identity outside the open chart.
+At the top of the birth event, motion requires $a<X,Z<2-a$
+and $|v|<\eta$. The chosen band misses all four corners. Compactness
+lets us choose $a,\eta$ so that the outgoing spatial map is the identity
+near the entire closed band (\texttt{Round.avoid}). Apply this spatial
+map also after the fusion slide. The neighboring levels now coincide.
+
+\clearpage
+\phantomsection\pdfbookmark[1]{K. The coordinate complement}{coordinate}
+\section*{K. The complement in the upper half-space}
+\noindent\textcolor{accent}{\small\bfseries LITERAL INCLUSION\quad\texttt{Round.exact\_complement}\quad\texttt{Round.expanded}}
+\par\medskip\noindent
+Take $O$ as in Appendix D. Let $C\subset\mathbb R^3\times[0,\infty)$
+have bottom section $\mathbb R^3\setminus O$. Write $Y$ for its
+set complement in this half-space and assume $Y$ is path connected.
+Let $i:O\to Y$ send $p$ to $(p,0)$. No manifold condition is imposed on
+$C$ for the group calculation.
+
+\paragraph{Definition by coordinates.}
+The following prescription defines a removed set $C_w$.
+On $[0,1]$ keep the old locus and add the translated birth trace.
+On $[1,2]$ keep that last section fixed. On $[2,3]$ replace just the
+closed band by the fusion trace at local time $t-2$, retaining the
+split section off the band. Continue the last section to time $4$.
+Reflect the forward part across time $7/2$ to obtain $[4,7]$.
+Continue the old locus from $7$ to $8$ and then insert $C$ translated
+by eight. The formula \texttt{Round.removed} uses these coordinates
+alone. Set $Y_w=(\mathbb R^3\times[0,\infty))\setminus C_w$.
+
+\paragraph{Comparison.}
+The map from a double mapping cylinder to a union of three successive
+closed time strips is an embedding under the level and endpoint
+conditions in \texttt{Round.Stack}. Indeed, an image point at a seam
+comes from the specified endpoint. For a closed subset of the quotient,
+the three preimages are relatively closed in the embedded pieces.
+Intersect ambient closed representatives with their respective closed
+time strips and take their finite union. Its pullback is the original
+closed set. This proves the subspace topology even for noncompact pieces.
+Applying the criterion at the split, the reflection and the cap gives
+a homeomorphism onto $Y_w$ carrying the free map pointwise to
+$b_0(p)=(p,0)$. Equality with the coordinate complement is checked
+on every time interval, including the seams.
+
+\paragraph{Conclusion.}
+Put $G=\pi_1Y$ and $V=\widehat{i_*}(w)$ as in Appendix G.
+The gap and the old whisker are chosen first. For every word
+$w\in\pi_1O*\langle x\rangle$ there is one band and one rounding
+chosen before $C$, with
+\[
+ \Phi:(G*\langle x\rangle)/\nn{xV i_*(\mu)^{-1}V^{-1}}
+             \ \xrightarrow{\;\cong\;}\ \pi_1Y_w,\qquad
+       \Phi j i_*=(b_0)_* .
+\]
+Here $j$ is the old-factor map. The hypotheses on $O$ give the
+local marked loop $\mu$ but do not assert normal generation in $G$.
+
+\paragraph{Compactness and collars.}
+Suppose $C$ is compact. Its bottom section is compact. In each
+flat event the complement of the trace is open in the time strip,
+and the trace lies in $K\times[0,1]$, where $K$ is the union of
+the old locus and the relevant compact tiles. The rounded trace
+is therefore a closed subset of the image of this compact product
+under the event homeomorphism. The intervening sections are compact
+by restriction to closed time levels. Adding their cylinders, the
+reflected pieces and the translated cap gives a finite union of
+compact sets. If $C$ has a product collar of length $\varepsilon$
+at its bottom section, the new section is constant throughout
+$[7,8+\varepsilon]$.
+
+\clearpage
+\phantomsection\pdfbookmark[1]{L. Scope and verification}{scope}
+\section*{L. What the coordinate theorem establishes}
+\noindent\textcolor{accent}{\small\bfseries SCOPE OF RELEASE 7\quad\texttt{Round.Charts}\quad\texttt{ReadBoundary.lean}}
+\par\medskip
+\noindent
+The coordinate theorem is independent of the identification of a
+surface with a disk. Here is the precise status of the geometric
+passage in Lemma~\ref{lem:geometry}.
+
+\paragraph{Local geometry.}
+An additional hypothesis \texttt{SmoothInput} specifies a smooth
+straightening chart for the old locus near each of its points.
+The proof covers the birth region by the old product charts and
+the translated regular equation of Appendix I. At fusion, the
+surgery chart is smooth in both directions on a neighborhood of
+the closed band. Off that band the trace has either an old product
+chart or the frozen birth equation, whose spatial differential is
+nonzero on its zero set. Both events are constant on the first and
+last quarters of their unit intervals. These facts and the exact time
+slices supply local equations through every join of the added movie.
+Reflection supplies the reverse half. The comparison maps used in
+Appendix J are ambient homeomorphisms. Their differentiability is
+not needed for these local equations.
+
+\paragraph{Applications of the marked calculation.}
+Theorems~\ref{thm:alex} and~\ref{thm:prod} have group-map
+conclusions under the algebraic inputs in Appendices B and C.
+The statements \texttt{Split.rounded\_tower},
+\texttt{Split.rounded\_prescription} and
+\texttt{Split.rounded\_family} now use the literal free boundary
+inclusion of Appendix K. The code also supplies a test case with a
+vertical axis and its product half-plane (\texttt{Round.axis\_sample}).
+This test case is noncompact.
+
+\paragraph{From the coordinate theorem to disks.}
+Appendices M--S now prove the annulus and disk identifications and
+pass to the ball under explicit input conditions. A general oriented
+knot and a slice disk must still be put in these coordinates with
+positive markings and a compatible collar. Comparison with marked
+regular-neighborhood exteriors is also needed.
+The remaining arguments involving local knotting, cyclic-cover
+homology, duality, geometric examples, surgery representations
+and decorated knot Floer maps are not certified here.
+
+\paragraph{How to inspect the argument.}
+The original half-space client is \texttt{ReadBoundary.lean}.
+The ball version is \texttt{ReadDisk.lean}. The latter states the
+image and inclusion explicitly, so its target group can be read
+directly from the defining equations. See \texttt{PaperIndex.txt}
+for the hypotheses in paper order. The inventory, dependency audit
+and kernel replay for the complete distribution are summarized in S.
+
+
+\clearpage
+\phantomsection\pdfbookmark[1]{M. A disk in the closed ball}{diskstatement}
+\section*{M. A realization theorem in the closed ball}
+\noindent\textcolor{accent}{\small\bfseries SUPPLEMENT 8.0.0\quad\texttt{Skin.Ball.realization}\quad\texttt{ReadDisk.lean}}
+\par\medskip
+\noindent
+The presentation in K refers to the complement of a specified set.
+We now identify this very set, close the ambient half-space at infinity
+and retain the boundary map. Names in M--S are relative to
+\texttt{BK.Geo.Skin}. All complements below are set complements in the
+indicated ambient spaces.
+
+\paragraph{Inputs.}
+Let $H=\mathbb R^3\times[0,\infty)$ and $K=\mathbb R^3\setminus O$.
+As in D, $O$ is open and path connected, agrees near zero with the
+complement of the $z$-axis and contains $\{u>1/2\}$. Let
+$P=[-1,1]^2$ with rim $\partial P$. A \texttt{Ball.Seed} for $O$
+supplies a continuous embedding $d:P\to H$ with image $C$, such that
+\[
+ C\cap\{t=0\}=K\times\{0\},\quad
+ d^{-1}(\{t=0\})=\partial P,\quad H\setminus C\text{ is path connected}.
+\]
+The old locus has smooth straightening charts. The set $C$ has a
+positive product collar and two independent smooth local defining
+equations at every interior point, in the sense of O below.
+The auxiliary maximum norm makes $P$ a square. The ambient closed
+ball $B^4$ is defined by the \emph{sum of four squares}.
+
+\paragraph{Checked theorem.}
+Choose the gap and whisker as in K. Given any
+$w\in\pi_1O*\langle x\rangle$, one design works for every such input.
+Let $T$ be the map in P below, let $\Sigma=S^3\setminus T(K\times\{0\})$
+and write $D=T(C)$. The construction supplies an embedded topological
+disk $D_w=T(C_w)$, where $C_w$ is precisely the removed set of K.
+Its parametrization agrees with $T d$ on $\partial P$. Its interior
+is locally a regular level of codimension two and its boundary has
+smooth half-plane charts in the ball. The forward trace is an annulus.
+
+Write $i:\pi_1O\to G=\pi_1(H\setminus C)$ for the original map and
+let $i_D,i_w$ be the actual inclusions on fundamental groups from
+$\Sigma$. With $V=\widehat i(w)$ one has
+\[
+ R=xV i(\mu)^{-1}V^{-1},\qquad
+ \Phi:(G*\langle x\rangle)/\nn R\ \xrightarrow{\cong}\
+                    \pi_1(B^4\setminus D_w).
+\]
+The isomorphisms $\alpha:\pi_1O\to\pi_1\Sigma$ and
+$\beta:G\to\pi_1(B^4\setminus D)$ induced by $T$ satisfy
+\[
+ \beta i=i_D\alpha,\qquad
+ \Phi j\beta^{-1}i_D=i_w
+\]
+for the old-factor map $j$. The second equality holds on the entire
+sphere complement group. In particular it uses one common boundary
+marking for every word. No surjectivity of $i$ is used here.
+
+\clearpage
+\phantomsection\pdfbookmark[1]{N. Identifying the annulus and the disk}{disksewing}
+\section*{N. Identifying the annulus and the disk}
+\noindent\textcolor{accent}{\small\bfseries \texttt{Foot.attach}\quad\texttt{Feet.initial}\quad\texttt{annular\_proof}\quad\texttt{disk}}
+\par\medskip\noindent
+The parametrization is constructed before rounding. Its purpose is
+to identify topology and boundary values. The smooth equations are
+verified separately.
+
+\paragraph{Absorbing a rectangle.}
+Let $J=[-1,1]$ and let $e:J\to L$ be an embedded arc in a compact
+Hausdorff space, with $e((-1,1))$ open. Define $r(e(s))=|s|$ and
+$r=1$ off the arc. The two closed pieces give a continuous function.
+Embed $L\times[0,1]$ in itself by
+$(a,t)\mapsto(a,(1+r(a))t/2)$. To fill what is missing put
+\[
+ c=\min(t,\max(-t,s)),\quad X=s-c/2,\quad
+ Y=t-\min(|s|,t)/2 .
+\]
+The rectangle $J\times[0,1]$ maps to $Y\ge0,\ |X|+Y\le1$.
+The inverse is
+\[
+ s=X+\min(Y,\max(-Y,X)),\qquad t=Y+\min(|X|,Y).
+\]
+Splitting at $s=-t,0,t$ gives $|X|+Y=\max(|s|,t)$. The map
+$(s,t)\mapsto(e(X),(1+|X|+Y)/2)$ fills the missing triangle,
+sharing exactly its base with the compressed cylinder.
+The other three sides give exactly the new top over the arc.
+When two compact presentations have identical fibers, the quotient
+map of one induces a continuous injection on its image into the other.
+This proves the gluing assertion including endpoints.
+
+\paragraph{Where the feet are.}
+The marked chart gives the two arcs $(0,0,\lambda s)$ and
+$(1,0,\lambda s)$ for one $0<\lambda\le1$. The old arc's interior
+equals the intersection of the old locus with the outgoing open
+complement. Thus the openness hypothesis above follows from the band
+data. The new square at height $1/2$ and its rim cylinder up to $5/2$
+form a disk by radial gluing. Radial extension of the rim map
+$(u,z)\mapsto(u,\lambda z)/\|(u,\lambda z)\|_\infty$ marks its
+attaching subarc. Joining this disk to the band gives a rectangular
+piece which attaches to the old cylinder along just the old arc.
+The preceding calculation and the outgoing cylinder give a cylinder
+up to height $7/2$, with the original lower boundary fixed.
+
+\paragraph{Passing to the prescribed set.}
+Extend each slab homeomorphism by clamping its local time and
+retaining the time excess. The resulting ambient homeomorphism takes
+the flat subset exactly onto the rounded forward trace
+(\texttt{transport}). The input embedding identifies $K$ with
+$\partial P$. Glue to the reflection $t\mapsto7-t$, then extend
+the cylinder to $8$. Its last rim agrees pointwise with the
+translated input. Gluing this cylinder around a half-size copy of the
+input disk yields $C_w$ with the original boundary parameters.
+
+\clearpage
+\phantomsection\pdfbookmark[1]{O. Local regularity through the joins}{diskrank}
+\section*{O. Local regularity through the joins}
+\noindent\textcolor{accent}{\small\bfseries \texttt{paired}\quad\texttt{regular\_movie}\quad\texttt{sealed\_reg}\quad\texttt{surface}}
+\par\medskip\noindent
+The maps of N need only be continuous. In the ambient four-space $W$,
+the predicate $\operatorname{RegularAt}(A,p)$ asserts the existence of
+$f:W\to\mathbb R^2$ with
+\[
+ \begin{gathered}
+ f\text{ smooth at every point of some neighborhood of }p,\\
+ Df(p)\text{ onto},\qquad
+ q\in A\ \Longleftrightarrow\ f(q)=0\quad\text{near }p .
+ \end{gathered}
+\]
+This is the regular-level criterion itself. In particular, the Lean
+statement records an explicit smoothness condition on the image.
+It makes no global differentiability claim about a square parameter.
+
+\paragraph{Independence at a time-critical point.}
+In the charts of I the pair is
+$(v,F(u,z,t))$. At a zero, $dF\ne0$. Given $(a,b)$, set the
+$v$-component to $a$ and take the other components to be
+$b\,w/dF(w)$ for a vector $w$ with $dF(w)\ne0$.
+Thus the pair has rank two, even where the differential of time
+vanishes on its tangent kernel. On the stationary part of the birth
+level one uses $(v,F(u,z,1))$ with nonzero spatial differential.
+On a product piece the equations are simply $(v,u)$.
+The chain rule transports surjectivity through a smooth chart with
+smooth local inverse. Indeed the derivative of the original pair
+factors through the derivative of the transported pair.
+
+\paragraph{The open neighborhoods at endpoints.}
+Write $B(x,t)$ and $S(x,t)$ for the birth and saddle predicates in K,
+now defined on all real local times. Clamping time to $[0,1]$
+preserves the scalar ramp and both predicates. On the common section,
+the two descriptions of the open complement give
+$B(x,1)\Leftrightarrow S(x,0)$. For the forward event $E$,
+\[
+ E(x,t)\ \Longleftrightarrow\
+ \begin{cases}
+ B(x,t)&t<2,\\
+ S(x,t-2)&t>1 .
+ \end{cases}
+\]
+The two rules agree on their overlap. This gives ordinary open
+neighborhoods, including at $t=1,2,3$.
+
+\paragraph{Reflection and capping.}
+The event is constant below $1/4$ and above $3$. For $0<t<4$,
+$C_w$ has the germ of $E(x,t)$. On $3<t<8+\varepsilon$ it has
+the germ of $E(x,7-t)$ by the product collar of the cap. Above $8$
+the germ is that of $C$ translated by eight. The three descriptions
+exhaust the interior. The new bottom collar has length $1/4$.
+This proves \texttt{Inside} for $C_w$ and supplies a fresh collared
+input for another application of the same construction.
+
+
+\clearpage
+\phantomsection\pdfbookmark[1]{P. The round ball and its boundary}{diskball}
+\section*{P. The round ball and its boundary}
+\noindent\textcolor{accent}{\small\bfseries \texttt{Ball.bounds}\quad\texttt{Ball.ball\_inside}\quad\texttt{Ball.neat}}
+\par\medskip\noindent
+Write $p=(u,v,z,t)$ and let $Q$ be the sum of the four coordinate
+squares. Put $s=(0,0,0,-1)$ and set
+\[
+ B^4=\{Q\le1\},\quad S^3=\{Q=1\},\quad
+ L(p)=Q(p-s),\qquad T(p)=s+\frac{2}{L(p)}(p-s).
+\]
+Lean uses a total division operation. Every inverse and derivative
+calculation below carries the guard $p\ne s$. Direct calculation gives
+\[
+ L(Tp)=\frac4{L(p)},\quad T(Tp)=p,\quad
+ 1-Q(Tp)=\frac{4t}{L(p)}.
+\]
+In particular $H$ maps bijectively to $B^4\setminus\{s\}$ and its
+bounding hyperplane to $S^3\setminus\{s\}$. The map and its inverse
+are smooth on the punctured ambient four-space.
+
+\paragraph{The image of the disk.}
+For either input or output disk $C$, the map $T d$ is a continuous
+injection on a compact space, hence an embedding. Its image is
+closed and misses $s$. On $S^3$, membership in that image is exactly
+membership in $T(K\times\{0\})$. Interior regularity follows by composing
+the defining functions of O with $T$ and using the chain rule on the
+local involution. The same formula applied to the parameter equality
+of N gives $d_w^{\,B}|_{\partial P}=T d|_{\partial P}$, where
+$d_w^{\,B}$ denotes the new ball parametrization.
+
+\paragraph{The three objects in one chart.}
+Take $y=T(q(r),0)$ on the boundary knot, where $q$ is a local
+spatial straightening of $K$ in the input data. Near $(r,0)$ use
+$f=T\circ(q\times\id)$ and the local inverse
+$g=(q^{-1}\times\id)\circ T$. On neighborhoods of the indicated
+points, the two maps are smooth, $gf=\id$ and $fg=\id$.
+For $a=(u,v,z,t)$ in the source neighborhood,
+\[
+ \begin{aligned}
+ f(a)\in B^4 &\iff t\ge0,\\
+ f(a)\in S^3 &\iff t=0,\\
+ f(a)\in T(C)&\iff t\ge0\ \text{ and }\ u=v=0 .
+ \end{aligned}
+\]
+The last equivalence uses the collar and the fact that the entire
+input disk lies above time zero. This is the predicate
+\texttt{Ball.NeatAt}. Together with the embedding and interior
+equations it gives \texttt{Ball.RegularDisk}. Neither a differentiable
+extension of the polygonal parameter nor a choice of orientation
+is included in this predicate.
+
+\clearpage
+\phantomsection\pdfbookmark[1]{Q. Restoring the missing point}{diskpole}
+\section*{Q. Restoring the missing point on both sides}
+\noindent\textcolor{accent}{\small\bfseries \texttt{Ball.punctured}\quad\texttt{Ball.restore}\quad\texttt{Ball.commutes}}
+\par\medskip\noindent
+Inversion alone computes the punctured complements. We give the
+additional argument needed to recover the homomorphism on the full
+sphere and closed ball. No general-position axiom about loops or
+null-homotopies is used.
+
+\paragraph{A second coordinate system.}
+For $A=C$ or $C_w$ consider either $Y=B^4\setminus T(A)$
+or $Y=S^3\setminus T(A)$. Use $U=Y\setminus\{s\}$ and the opposite
+chart $a\mapsto -T(a)$, with inverse $p\mapsto T(-p)$.
+The origin maps to $s$. Since $T(A)$ is closed and avoids $s$,
+some $r>0$ gives an open neighborhood $V$ in $Y$ corresponding to
+\[
+ P_r=\{a:\|a\|_\infty<r,\ t\ge0\}
+ \quad\text{or}\quad
+ P_r=\{a:\|a\|_\infty<r,\ t=0\}.
+\]
+The overlap corresponds to $P_r\setminus\{0\}$. The ball case uses
+a relative half-neighborhood. The sphere case uses a three-dimensional
+open neighborhood. In either case $V$ contracts to the origin in
+these coordinates.
+
+\paragraph{The overlap.}
+Write $a=(u,v,z,t)$ and call $(u,v,t)\ne0$ condition $A_0$.
+The punctured patch is covered by
+\[
+ \{A_0\ \text{or}\ z>0\},\qquad \{A_0\ \text{or}\ z<0\}.
+\]
+Straight-line contractions to $(0,0,\pm r/2,0)$ stay in their
+respective patches. Their intersection is path connected. For a
+point in it, first join it to the point on the $u$-axis of magnitude
+$r/2$ with the same weak sign of $u$. The segment has nonzero
+$u$-coordinate except possibly at the given point. Either axis point
+can be joined in the same intersection to $(0,r/2,0,0)$.
+The first application of van Kampen now kills all overlap loops.
+
+\paragraph{The marked map.}
+The patch $U$ is path connected by the input hypotheses and, in the
+output case, the actual glued model of K. The second application of
+van Kampen shows that $\pi_1 U\to\pi_1Y$ is onto with trivial kernel.
+The proof moves the basepoint from the overlap to the specified point.
+Thus the two inclusion squares commute with isomorphisms induced by
+$T$ on their sides. For every loop class $y\in\pi_1\Sigma$ choose
+$t$ with $\alpha t=y$. The output square and the formula of K give
+\[
+ i_w(y)=\Phi j i(t)=\Phi j\beta^{-1} i_D(y).
+\]
+This proves M including the value on every boundary class.
+
+\clearpage
+\phantomsection\pdfbookmark[1]{R. Families of actual disk complements}{diskfamilies}
+\section*{R. Families of disk complements}
+\noindent\textcolor{accent}{\small\bfseries \texttt{Ball.disk\_family}\quad\texttt{Ball.prescription}\quad\texttt{Ball.tower}}
+\par\medskip\noindent
+The domain of every arrow below is the same $\pi_1\Sigma$. Equality
+of kernels is literal. Moving a basepoint or changing an exterior
+presentation is accounted for by a commuting square of isomorphisms.
+
+\paragraph{Finite groups.}
+Assume $i$ is onto, $G$ is finitely generated, and $i(\mu)$ normally
+generates $G$ and has value $1$ under a homomorphism to $\mathbb Z$.
+Suppose $G$ has finite nonabelian simple quotients of unbounded order.
+For each $k\ge2$ and bound $b$, \texttt{disk\_family} gives
+outputs $D_n$ and strictly increasing least detecting orders $r_n>b$.
+For every $n$ there is an injection of \emph{ball complement groups}
+\[
+ j_n:\pi_1(B^4\setminus D)\longrightarrow\pi_1(B^4\setminus D_n),
+ \qquad j_n i_D=i_{D_n}.
+\]
+It induces an isomorphism modulo the $k$th derived subgroup and on
+the integral group Alexander modules, with the boundary homomorphism
+and conjugation action respected. If $G'=G''$, the same injections
+work at every positive derived depth. For every finite $F$ of order
+below $r_n$, restriction along $j_n$ is a bijection on
+homomorphisms to $F$. These statements follow by transporting the
+attachment through the two exterior isomorphisms. Functoriality is
+checked on quotient representatives (\texttt{Ball.preserve}).
+
+Without the unboundedness hypothesis, for a specified finite
+nonabelian simple group $S$ and an automorphism-invariant selection
+$E$ of epimorphisms $G\to S$, the obstructed maps are exactly the
+$q\beta^{-1}i_D$ with $q\in E$. Their number is $|E|$.
+This counts homomorphisms before conjugacy.
+
+\paragraph{Height.}
+Under the representation, torsion, nonvanishing and annihilator
+hypotheses of B, the rational tower also gives actual disk inclusions
+with equal kernels. Each family is separated under the algebraic
+relation \texttt{StableIso} with the indicated markings and avoids
+surjective arrows under that relation.
+
+\paragraph{Ambient conclusion.}
+A homeomorphism of the closed ball preserving its sphere and carrying
+one disk onto the other restricts to a commuting pair of complement
+homeomorphisms. Transport a moving boundary basepoint along a path
+in $\Sigma$. Stabilizing each side by the infinite cyclic group
+with generator $1$ gives back the original arrow, for any chosen
+marking. Such a homeomorphism would therefore give a forbidden
+\texttt{StableIso}. This excludes ambient equivalence, with boundary
+motion, for distinct indices in either family. Realizing arbitrary
+geometric local knots by the stabilizations is an additional step.
+
+\clearpage
+\phantomsection\pdfbookmark[1]{S. A compact input and audit}{diskwitness}
+\section*{S. A compact input and the verification boundary}
+\noindent\textcolor{accent}{\small\bfseries \texttt{Example.test}\quad\texttt{Inventory.lean}\quad\texttt{Replay.lean}}
+\par\medskip\noindent
+A theorem requiring a disk with a straight segment and an exact collar
+should exhibit one. Here is a compact test of all geometric
+hypotheses. It does not require a knot table or a triangulation.
+
+\paragraph{Construction.}
+Let $\theta$ be the smooth transition used in I and put
+$R(s)=(s^2-1)\theta(2(s^2-1))$. In the coordinates of P set
+\[
+ C=\{t\ge0,\ v=0,\ (u+1)^2+R(z)+R(t)=1\}.
+\]
+The bottom section is a flattened oval. It agrees with the $z$-axis
+near the origin and lies in $u\le0$. For $0\le t\le1$ it is unchanged.
+At a point where $u+1\ne0$, the oval is a signed square-root graph
+over $z$. If $u+1=0$, then $z^2=2$ and the ramp is locally affine
+in $z^2-1$. Interchanging $z,u$ supplies the other graph chart.
+If the gradient of the defining scalar were zero, then $u+1=0$
+and both ramp values would vanish, contradicting the equation.
+
+\paragraph{Global disk check.}
+For $p\in P$, take the ray at scale $s\ge0$ given by
+\[
+ (u,v,z,t)=(sp_1-1,0,sp_2,s(1-\|p\|_\infty)).
+\]
+The scalar on the left of the equation is zero at $s=0$ and exceeds
+one at $s=4$. Once it is one it increases strictly at all larger
+scales. The closed solution graph in $P\times[0,4]$ projects
+bijectively to $P$, hence homeomorphically. The inverse scale is
+$\|(u+1,z)\|_\infty+t$. This proves the embedding and the exact
+preimage of time zero. Both complements are path connected by a
+detour to $v=1$ or $v=-1$ and then to $u=1$.
+This checks existence of the geometric inputs independently of the
+additional algebraic conditions in R. No unbounded family of simple
+quotients is asserted for the example.
+
+\paragraph{Reproduction and limits.}
+The audit of code 9.0.0 covers 6,612 safe entries in 252 modules.
+One generated name occurs twice with equal records. The replay
+checked 6,611 distinct names. The transitive axioms are
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+Appendix~\hyperref[app:v9]{T} describes the additions for Proposition~A
+and Section~\ref{sec:hall}. The comparison with Dix remains external.
+
+The outstanding comparisons include arbitrary oriented disk inputs
+and their marked tubular exteriors, geometric local knotting,
+cyclic-cover duality, the specific examples, surgery representations
+and the decorated Floer maps. The full assertions of
+Theorems~\ref{thm:alex} and~\ref{thm:prod} continue to depend on
+arguments beyond the checked results.
+
+
+\clearpage
+\phantomsection\label{app:v9}
+\pdfbookmark[1]{T. Proposition A and finite metabelian detection}{leanv9}
+\section*{T. Proposition A and finite metabelian detection}
+\noindent\textcolor{accent}{\small\bfseries CODE 9.0.0\quad\texttt{ReadV9.lean}\quad\texttt{BK.V9}}
+\par\medskip\noindent
+The names below are relative to \texttt{BK.V9}. The client
+\texttt{ReadV9.lean} prints the definitions of the inputs and checks
+the final implications with the canonical modules.
+
+\paragraph{One marked input disk.}
+In the coordinates of M--Q, fix a path connected old complement
+satisfying \texttt{Old}. The theorem \texttt{propositionA\_disk}
+chooses the gap, room and basing path. Supply one \texttt{Seed}
+$X$, an identification of the boundary group with the meridional
+amalgam of two trefoil groups, and an identification of the old
+complement group with the trefoil group. These must identify the
+boundary homomorphism with the fold and carry the chosen meridian
+to the image of the marked peripheral loop.
+
+The proof lifts $\nu$ and constructs the second disk $Z$ with word
+$z_1u$. Both disks satisfy \texttt{RegularDisk} and agree on their
+parametrized boundary. The marked presentation identifies both
+boundary maps using one source marking. In particular,
+\[
+ N_X=N_Z,\qquad e_{\mathfrak S_3}(X)=0,\qquad
+ e_{\mathfrak S_3}(Z)=6,\qquad \omega(Z)=6 .
+\]
+The two arrows admit no \texttt{StableIso}. The conclusion
+\texttt{Grid.Result} also rules out any ambient homeomorphism of pairs,
+even with boundary motion, after independent changes satisfying \texttt{Grid.Replace} and
+\texttt{Pair.Models}. Two comparisons remain external. One must
+supply the marked product disk of Proposition~A and realize arbitrary
+locally flat local knotting in this model. The algebra alone can be
+checked in \texttt{square\_pair}.
+
+\paragraph{Finite metabelian detection.}
+Use the marked homomorphism $i\colon B\to G$ and normalized
+Alexander models of Appendix B, with $B$ finitely generated. In the integral
+model let $P$ be the span of the boundary values in the ambient
+module $U$. If all finite metabelian tests vanish,
+\texttt{integral\_purity} proves $P\cap fU=fP$ for each $f$.
+Indeed a nonzero class in $C=P/fP$ survives in $C/\mathfrak m^n C$
+for a maximal ideal over its annihilator and some $n$. This follows
+from Krull intersection. The residue field is finite, as are the
+quotients by these powers. The resulting finite affine group has
+abelian derived subgroup. An extension of the boundary test would
+kill the surviving class. This supplies the separation step used in
+Lean independently of Hall's theorem.
+
+Clearing denominators gives \texttt{rational\_purity}.
+For finitely generated torsion $A$, \texttt{metabelian\_splitting}
+constructs a complement to $\operatorname{im} I$. Given height
+levels $h,l$, \texttt{height\_to\_finite} directly proves
+$h-l>0\Rightarrow e_F>0$ for some finite metabelian $F$ and the
+existence of a least detecting order over all finite groups.
+Applying these statements to geometric disk exteriors requires the
+identifications and module inputs of Appendix B.
+
+\par\bigskip
+\phantomsection\pdfbookmark[1]{Use of generative AI}{aitools}
+\noindent\textbf{Use of generative AI.}
+OpenAI's ChatGPT assisted with developing mathematical arguments,
+drafting and revising the manuscript, and writing Lean proofs and
+Python checks. The preceding appendices describe the scope and
+limitations of the formal verification.
+
+\end{document}
+
